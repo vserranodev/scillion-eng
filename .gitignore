@@ -1,0 +1,55 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+
+**/documentation/**
+documentation
+documentation/
+documentation/**
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# Legacy
+.legacy/
+
+# Local modelling / validation (datasets + scripts, not for deployment)
+backend/tests/modelling/
+
+
+# Cursor
+claude.md
+.claude
+BACKEND_GUIDE.md
+
+scillion_qr.png
+hello.c
+uv.lock
+pyproject.toml
+# Uploaded source files (Source mode) — local dev
+source_files_directory/
+
+*/backend/legacy
+*legacy/

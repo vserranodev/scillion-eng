@@ -1,0 +1,53 @@
+# ── Task queue ───────────────────────────────────────────────────────────────
+celery[redis]
+
+# ── API / backend core ────────────────────────────────────────────────────────
+fastapi
+uvicorn
+sqlalchemy
+greenlet
+asyncpg
+alembic
+python-jose
+pydantic
+pydantic-settings
+email-validator
+python-multipart
+passlib[bcrypt]
+fastapi-users[sqlalchemy]==14.0.0
+pgvector
+mcp==1.9.4
+httpx
+jsonpath-ng
+cryptography
+slowapi
+requests
+
+# ── Agent / LLM ───────────────────────────────────────────────────────────────
+openai
+langchain
+langchain-anthropic
+langchain-core
+langchain-openai
+langgraph
+
+# ── Simulation engine + patterns ─────────────────────────────────────────────
+numpy
+pandas
+openpyxl
+networkx
+pysindy==2.0
+
+# ── ML / Serrana (playground + training) ────────────────────────────────────
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.11.0
+scikit-learn==1.5.2
+xgboost
+
+# ── Observability ─────────────────────────────────────────────────────────────
+langfuse
+
+# ── Dev / testing ─────────────────────────────────────────────────────────────
+pytest
+matplotlib
+

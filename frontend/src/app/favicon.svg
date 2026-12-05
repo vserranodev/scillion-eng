@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 666 375">
+  <!-- Background -->
+  <rect width="666" height="375" fill="#ffffff"/>
+
+  <!-- Asterisk -->
+  <text x="140" y="200" font-family="Georgia, serif" font-size="140" font-weight="bold" fill="#d4a856" text-anchor="middle" dominant-baseline="middle">*</text>
+
+  <!-- DotVector text -->
+  <text x="420" y="200" font-family="Georgia, serif" font-size="140" font-weight="300" fill="#d4a856" text-anchor="start" dominant-baseline="middle">DotVector</text>
+</svg>

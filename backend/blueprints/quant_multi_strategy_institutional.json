@@ -1,0 +1,5339 @@
+{
+  "id": "quant_multi_strategy_institutional",
+  "name": "Quantitative Multi-Strategy — 8 Regimes × 10 Investor Profiles",
+  "description": "Two-axis institutional model: 80 parallel simulations across 8 macro regimes (goldilocks → QE) and 10 investor mandate profiles (public pension → retail aggregator). Each cell answers: how does THIS investor type perform in THAT macro environment? Axis 0: macro regime defined by 22 live-calibrated macro variables. Axis 1: investor profile defined by target allocations, churn thresholds, fee structure, and client base composition. The most granular stress-testing framework available — equivalent to what Bridgewater, AQR, and BlackRock run internally.",
+  "category": "finance",
+  "axes": [
+    {
+      "name": "regime",
+      "labels": [
+        "goldilocks",
+        "reflation",
+        "stagflation",
+        "soft_landing",
+        "recession",
+        "financial_crisis",
+        "commodity_supercycle",
+        "quantitative_easing"
+      ]
+    },
+    {
+      "name": "investor_profile",
+      "labels": [
+        "public_pension",
+        "university_endowment",
+        "family_office",
+        "sovereign_wealth",
+        "insurance_company",
+        "private_wealth_hnw",
+        "corporate_treasury",
+        "foundation",
+        "fund_of_funds",
+        "retail_aggregator"
+      ]
+    }
+  ],
+  "parameters": [
+    {
+      "name": "federal_funds_rate_pct",
+      "value": [
+        [
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        [
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5
+        ],
+        [
+          7.5,
+          7.5,
+          7.5,
+          7.5,
+          7.5,
+          7.5,
+          7.5,
+          7.5,
+          7.5,
+          7.5
+        ],
+        [
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5,
+          4.5
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        [
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1
+        ]
+      ],
+      "description": "RAW L1 MONETARY — Federal Funds Effective Rate (%). FOMC policy rate, the primary driver of risk-free cost of capital. Directly sets the hurdle rate, compresses equity multiples when elevated, and drives yield curve dynamics across the entire model. Source: FRED FEDFUNDS.",
+      "deviation": 0.0
+    },
+    {
+      "name": "cpi_yoy_pct",
+      "value": [
+        [
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8
+        ],
+        [
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8
+        ],
+        [
+          8.5,
+          8.5,
+          8.5,
+          8.5,
+          8.5,
+          8.5,
+          8.5,
+          8.5,
+          8.5,
+          8.5
+        ],
+        [
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8
+        ],
+        [
+          1.2,
+          1.2,
+          1.2,
+          1.2,
+          1.2,
+          1.2,
+          1.2,
+          1.2,
+          1.2,
+          1.2
+        ],
+        [
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        [
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5
+        ],
+        [
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ]
+      ],
+      "description": "RAW L1 MONETARY — CPI year-over-year percent change (%). Headline inflation rate. Drives real return calculations, erodes purchasing power across all AUM stocks, and feeds the commodity_inflation_pressure regime signal. Source: FRED CPIAUCSL percent change from year ago.",
+      "deviation": 0.0
+    },
+    {
+      "name": "m2_growth_pct",
+      "value": [
+        [
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5
+        ],
+        [
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5
+        ],
+        [
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5
+        ],
+        [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        [
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ],
+        [
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        [
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0
+        ]
+      ],
+      "description": "RAW L1 MONETARY — M2 money supply year-over-year percent change (%). Liquidity proxy: positive M2 growth expands equity multiples (liquidity_impulse) and boosts alternatives returns via the alt_liquidity_beta channel. Near-zero or negative M2 (as in 2022–2023 contraction) is a headwind for risk assets. Source: FRED M2SL percent change from year ago.",
+      "deviation": 0.0
+    },
+    {
+      "name": "yield_curve_spread_pct",
+      "value": [
+        [
+          1.5,
+          1.5,
+          1.5,
+          1.5,
+          1.5,
+          1.5,
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        [
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8
+        ],
+        [
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8
+        ],
+        [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        [
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5
+        ],
+        [
+          -0.3,
+          -0.3,
+          -0.3,
+          -0.3,
+          -0.3,
+          -0.3,
+          -0.3,
+          -0.3,
+          -0.3,
+          -0.3
+        ],
+        [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        [
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8
+        ]
+      ],
+      "description": "RAW L1 MONETARY — 10-Year minus 2-Year Treasury Constant Maturity spread (percentage points). The single most reliable recession leading indicator: negative values (inverted curve) trigger the recession_risk signal, compress equity_monthly_return via yield_curve_equity_beta, and add carry benefit to fixed income via fi_carry_benefit. Source: FRED T10Y2Y.",
+      "deviation": 0.0
+    },
+    {
+      "name": "dollar_index_level",
+      "value": [
+        [
+          96.0,
+          96.0,
+          96.0,
+          96.0,
+          96.0,
+          96.0,
+          96.0,
+          96.0,
+          96.0,
+          96.0
+        ],
+        [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        [
+          108.0,
+          108.0,
+          108.0,
+          108.0,
+          108.0,
+          108.0,
+          108.0,
+          108.0,
+          108.0,
+          108.0
+        ],
+        [
+          103.0,
+          103.0,
+          103.0,
+          103.0,
+          103.0,
+          103.0,
+          103.0,
+          103.0,
+          103.0,
+          103.0
+        ],
+        [
+          108.0,
+          108.0,
+          108.0,
+          108.0,
+          108.0,
+          108.0,
+          108.0,
+          108.0,
+          108.0,
+          108.0
+        ],
+        [
+          115.0,
+          115.0,
+          115.0,
+          115.0,
+          115.0,
+          115.0,
+          115.0,
+          115.0,
+          115.0,
+          115.0
+        ],
+        [
+          92.0,
+          92.0,
+          92.0,
+          92.0,
+          92.0,
+          92.0,
+          92.0,
+          92.0,
+          92.0,
+          92.0
+        ],
+        [
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0
+        ]
+      ],
+      "description": "RAW L1 MONETARY — Trade-Weighted U.S. Dollar Index: Broad (index, Jan 2006 = 100). Strong dollar (>100 baseline) is a headwind for international alternatives and emerging market allocations. Feeds into fx_volatility as a dollar-strength-adjusted currency risk signal. Source: FRED DTWEXBGS.",
+      "deviation": 0.0
+    },
+    {
+      "name": "gdp_growth_annualized_pct",
+      "value": [
+        [
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8
+        ],
+        [
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2
+        ],
+        [
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5
+        ],
+        [
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2
+        ],
+        [
+          -2.8,
+          -2.8,
+          -2.8,
+          -2.8,
+          -2.8,
+          -2.8,
+          -2.8,
+          -2.8,
+          -2.8,
+          -2.8
+        ],
+        [
+          -4.5,
+          -4.5,
+          -4.5,
+          -4.5,
+          -4.5,
+          -4.5,
+          -4.5,
+          -4.5,
+          -4.5,
+          -4.5
+        ],
+        [
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        [
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2
+        ]
+      ],
+      "description": "RAW L2 REAL ECONOMY — Real GDP quarterly growth rate, annualized (%). The fundamental driver of corporate earnings, equity returns, and institutional mandate activity. Converted to gdp_growth_rate (annual decimal) and fed into all four portfolio return equations. Source: FRED A191RL1Q225SBEA.",
+      "deviation": 0.0
+    },
+    {
+      "name": "industrial_production_idx",
+      "value": [
+        [
+          107.0,
+          107.0,
+          107.0,
+          107.0,
+          107.0,
+          107.0,
+          107.0,
+          107.0,
+          107.0,
+          107.0
+        ],
+        [
+          105.0,
+          105.0,
+          105.0,
+          105.0,
+          105.0,
+          105.0,
+          105.0,
+          105.0,
+          105.0,
+          105.0
+        ],
+        [
+          96.0,
+          96.0,
+          96.0,
+          96.0,
+          96.0,
+          96.0,
+          96.0,
+          96.0,
+          96.0,
+          96.0
+        ],
+        [
+          103.0,
+          103.0,
+          103.0,
+          103.0,
+          103.0,
+          103.0,
+          103.0,
+          103.0,
+          103.0,
+          103.0
+        ],
+        [
+          93.0,
+          93.0,
+          93.0,
+          93.0,
+          93.0,
+          93.0,
+          93.0,
+          93.0,
+          93.0,
+          93.0
+        ],
+        [
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0
+        ],
+        [
+          101.0,
+          101.0,
+          101.0,
+          101.0,
+          101.0,
+          101.0,
+          101.0,
+          101.0,
+          101.0,
+          101.0
+        ],
+        [
+          109.0,
+          109.0,
+          109.0,
+          109.0,
+          109.0,
+          109.0,
+          109.0,
+          109.0,
+          109.0,
+          109.0
+        ]
+      ],
+      "description": "RAW L2 REAL ECONOMY — Federal Reserve Industrial Production Index (2017=100). Leading indicator of real economic capacity utilization. Feeds supply_chain_disruption as a manufacturing stress proxy: below-trend industrial production signals supply tightness, which is inflationary for real assets and commodities. Source: FRED INDPRO.",
+      "deviation": 0.0
+    },
+    {
+      "name": "unemployment_rate_pct",
+      "value": [
+        [
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4
+        ],
+        [
+          3.7,
+          3.7,
+          3.7,
+          3.7,
+          3.7,
+          3.7,
+          3.7,
+          3.7,
+          3.7,
+          3.7
+        ],
+        [
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8
+        ],
+        [
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2
+        ],
+        [
+          7.2,
+          7.2,
+          7.2,
+          7.2,
+          7.2,
+          7.2,
+          7.2,
+          7.2,
+          7.2,
+          7.2
+        ],
+        [
+          8.8,
+          8.8,
+          8.8,
+          8.8,
+          8.8,
+          8.8,
+          8.8,
+          8.8,
+          8.8,
+          8.8
+        ],
+        [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        [
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4,
+          3.4
+        ]
+      ],
+      "description": "RAW L2 REAL ECONOMY — Civilian unemployment rate (%). Converted to employment_rate = 1 - unemployment_rate_pct/100 which feeds equity returns. Also drives recession_risk when rising above 5%: elevated unemployment signals aggregate demand weakness, reducing consumer spending capacity and HNW retail client acquisition via the consumer sentiment channel. Source: FRED UNRATE.",
+      "deviation": 0.0
+    },
+    {
+      "name": "retail_sales_yoy_pct",
+      "value": [
+        [
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5
+        ],
+        [
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2
+        ],
+        [
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5,
+          -1.5
+        ],
+        [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ],
+        [
+          -4.5,
+          -4.5,
+          -4.5,
+          -4.5,
+          -4.5,
+          -4.5,
+          -4.5,
+          -4.5,
+          -4.5,
+          -4.5
+        ],
+        [
+          -7.0,
+          -7.0,
+          -7.0,
+          -7.0,
+          -7.0,
+          -7.0,
+          -7.0,
+          -7.0,
+          -7.0,
+          -7.0
+        ],
+        [
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2
+        ],
+        [
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5
+        ]
+      ],
+      "description": "RAW L2 REAL ECONOMY — Advance Retail Sales year-over-year percent change (%). Consumer spending momentum indicator. Feeds the consumer_sentiment_factor which multiplies retail client acquisition efficiency: when retail sales growth is strong, HNW households have higher disposable wealth and are more receptive to new advisory relationships. Source: FRED RSXFS percent change from year ago.",
+      "deviation": 0.0
+    },
+    {
+      "name": "housing_starts_thousands",
+      "value": [
+        [
+          1700.0,
+          1700.0,
+          1700.0,
+          1700.0,
+          1700.0,
+          1700.0,
+          1700.0,
+          1700.0,
+          1700.0,
+          1700.0
+        ],
+        [
+          1400.0,
+          1400.0,
+          1400.0,
+          1400.0,
+          1400.0,
+          1400.0,
+          1400.0,
+          1400.0,
+          1400.0,
+          1400.0
+        ],
+        [
+          850.0,
+          850.0,
+          850.0,
+          850.0,
+          850.0,
+          850.0,
+          850.0,
+          850.0,
+          850.0,
+          850.0
+        ],
+        [
+          1280.0,
+          1280.0,
+          1280.0,
+          1280.0,
+          1280.0,
+          1280.0,
+          1280.0,
+          1280.0,
+          1280.0,
+          1280.0
+        ],
+        [
+          750.0,
+          750.0,
+          750.0,
+          750.0,
+          750.0,
+          750.0,
+          750.0,
+          750.0,
+          750.0,
+          750.0
+        ],
+        [
+          550.0,
+          550.0,
+          550.0,
+          550.0,
+          550.0,
+          550.0,
+          550.0,
+          550.0,
+          550.0,
+          550.0
+        ],
+        [
+          1050.0,
+          1050.0,
+          1050.0,
+          1050.0,
+          1050.0,
+          1050.0,
+          1050.0,
+          1050.0,
+          1050.0,
+          1050.0
+        ],
+        [
+          1800.0,
+          1800.0,
+          1800.0,
+          1800.0,
+          1800.0,
+          1800.0,
+          1800.0,
+          1800.0,
+          1800.0,
+          1800.0
+        ]
+      ],
+      "description": "RAW L2 REAL ECONOMY — New residential construction starts (thousands of units, annualized). Leading indicator for real estate cap rate direction and real assets AUM returns. Strong housing activity supports real_estate_cap_rate stability; sharp declines in starts (below 1000k) signal cap rate compression risk which reduces real_assets_monthly_return. Source: FRED HOUST.",
+      "deviation": 0.0
+    },
+    {
+      "name": "oil_price_wti_usd",
+      "value": [
+        [
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0
+        ],
+        [
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0
+        ],
+        [
+          105.0,
+          105.0,
+          105.0,
+          105.0,
+          105.0,
+          105.0,
+          105.0,
+          105.0,
+          105.0,
+          105.0
+        ],
+        [
+          75.0,
+          75.0,
+          75.0,
+          75.0,
+          75.0,
+          75.0,
+          75.0,
+          75.0,
+          75.0,
+          75.0
+        ],
+        [
+          58.0,
+          58.0,
+          58.0,
+          58.0,
+          58.0,
+          58.0,
+          58.0,
+          58.0,
+          58.0,
+          58.0
+        ],
+        [
+          65.0,
+          65.0,
+          65.0,
+          65.0,
+          65.0,
+          65.0,
+          65.0,
+          65.0,
+          65.0,
+          65.0
+        ],
+        [
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0,
+          135.0
+        ],
+        [
+          68.0,
+          68.0,
+          68.0,
+          68.0,
+          68.0,
+          68.0,
+          68.0,
+          68.0,
+          68.0,
+          68.0
+        ]
+      ],
+      "description": "RAW L3 COMMODITIES — WTI crude oil spot price (USD/barrel). Most influential commodity for inflation pass-through and real asset returns. Normalized around $80/barrel (oil_normalized = oil_price_wti_usd / 80): when oil > $80, it adds a direct tailwind to real_assets_monthly_return via real_oil_sensitivity and increases commodity_inflation_pressure. Source: Alpha Vantage WTI monthly.",
+      "deviation": 0.0
+    },
+    {
+      "name": "natural_gas_price_mmbtu",
+      "value": [
+        [
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8
+        ],
+        [
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5,
+          3.5
+        ],
+        [
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5
+        ],
+        [
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        [
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9
+        ],
+        [
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2
+        ],
+        [
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0
+        ],
+        [
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9
+        ]
+      ],
+      "description": "RAW L3 COMMODITIES — Henry Hub Natural Gas spot price (USD/MMBtu). Key input to commodity_inflation_pressure: gas prices above $3/MMBtu signal energy inflation that erodes fixed income real returns and boosts real assets. Normalized around $3/MMBtu baseline. Also signals utility sector stress when elevated, which affects infrastructure allocations in real_assets_aum. Source: Alpha Vantage NATURAL_GAS monthly.",
+      "deviation": 0.0
+    },
+    {
+      "name": "copper_price_usd_lb",
+      "value": [
+        [
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8
+        ],
+        [
+          4.6,
+          4.6,
+          4.6,
+          4.6,
+          4.6,
+          4.6,
+          4.6,
+          4.6,
+          4.6,
+          4.6
+        ],
+        [
+          3.9,
+          3.9,
+          3.9,
+          3.9,
+          3.9,
+          3.9,
+          3.9,
+          3.9,
+          3.9,
+          3.9
+        ],
+        [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        [
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8
+        ],
+        [
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ],
+        [
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8,
+          5.8
+        ],
+        [
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8
+        ]
+      ],
+      "description": "RAW L3 COMMODITIES — Copper spot price (USD/lb), often called 'Dr. Copper' for its reliability as a global economic health indicator. Normalized around $4.0/lb: above-baseline copper signals global manufacturing expansion (positive for equities and alternatives) and supply chain pressure when combined with shipping stress. Feeds supply_chain_disruption signal. Source: Alpha Vantage COPPER monthly.",
+      "deviation": 0.0
+    },
+    {
+      "name": "wheat_price_usd_bu",
+      "value": [
+        [
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8,
+          4.8
+        ],
+        [
+          6.8,
+          6.8,
+          6.8,
+          6.8,
+          6.8,
+          6.8,
+          6.8,
+          6.8,
+          6.8,
+          6.8
+        ],
+        [
+          9.5,
+          9.5,
+          9.5,
+          9.5,
+          9.5,
+          9.5,
+          9.5,
+          9.5,
+          9.5,
+          9.5
+        ],
+        [
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5
+        ],
+        [
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2
+        ],
+        [
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        [
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0
+        ],
+        [
+          5.2,
+          5.2,
+          5.2,
+          5.2,
+          5.2,
+          5.2,
+          5.2,
+          5.2,
+          5.2,
+          5.2
+        ]
+      ],
+      "description": "RAW L3 COMMODITIES — CBOT Wheat futures price (USD/bushel). Agricultural commodity that feeds directly into food CPI and commodity_inflation_pressure. Normalized around $6.0/bu baseline. Wheat price spikes (e.g., 2022 Ukraine war: >$12/bu) generate food inflation that amplifies CPI, erodes fixed income real yield, and boosts real assets via the inflation hedge mechanism. Source: Alpha Vantage WHEAT monthly.",
+      "deviation": 0.0
+    },
+    {
+      "name": "corn_planted_acres_m",
+      "value": [
+        [
+          93.0,
+          93.0,
+          93.0,
+          93.0,
+          93.0,
+          93.0,
+          93.0,
+          93.0,
+          93.0,
+          93.0
+        ],
+        [
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0
+        ],
+        [
+          84.0,
+          84.0,
+          84.0,
+          84.0,
+          84.0,
+          84.0,
+          84.0,
+          84.0,
+          84.0,
+          84.0
+        ],
+        [
+          91.0,
+          91.0,
+          91.0,
+          91.0,
+          91.0,
+          91.0,
+          91.0,
+          91.0,
+          91.0,
+          91.0
+        ],
+        [
+          91.0,
+          91.0,
+          91.0,
+          91.0,
+          91.0,
+          91.0,
+          91.0,
+          91.0,
+          91.0,
+          91.0
+        ],
+        [
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0,
+          88.0
+        ],
+        [
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0,
+          80.0
+        ],
+        [
+          94.0,
+          94.0,
+          94.0,
+          94.0,
+          94.0,
+          94.0,
+          94.0,
+          94.0,
+          94.0,
+          94.0
+        ]
+      ],
+      "description": "RAW L3 AGRICULTURE — U.S. corn planted area (millions of acres) from USDA NASS. The crop seeding signal: below-baseline planting (< 88M acres) predicts future food supply constraints and inflationary pressure on agricultural commodities 6-12 months forward. Above-baseline planting (> 93M acres) signals future supply abundance and commodity price softening. Feeds agricultural_supply_signal. Source: USDA NASS Quickstats API.",
+      "deviation": 0.0
+    },
+    {
+      "name": "vix_index",
+      "value": [
+        [
+          11.0,
+          11.0,
+          11.0,
+          11.0,
+          11.0,
+          11.0,
+          11.0,
+          11.0,
+          11.0,
+          11.0
+        ],
+        [
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0,
+          18.0
+        ],
+        [
+          30.0,
+          30.0,
+          30.0,
+          30.0,
+          30.0,
+          30.0,
+          30.0,
+          30.0,
+          30.0,
+          30.0
+        ],
+        [
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0
+        ],
+        [
+          34.0,
+          34.0,
+          34.0,
+          34.0,
+          34.0,
+          34.0,
+          34.0,
+          34.0,
+          34.0,
+          34.0
+        ],
+        [
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0
+        ],
+        [
+          22.0,
+          22.0,
+          22.0,
+          22.0,
+          22.0,
+          22.0,
+          22.0,
+          22.0,
+          22.0,
+          22.0
+        ],
+        [
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0,
+          13.0
+        ]
+      ],
+      "description": "RAW L4 MARKETS — CBOE VIX Volatility Index (implied 30-day S&P 500 volatility). Regime signal: below 20 = risk-on (low fx_volatility drag on alternatives); 20-30 = elevated risk; above 30 = stress regime with amplified drawdown risk across all strategies. Converted to fx_volatility = vix_index / 100 which feeds alternatives and drawdown flows. Source: FRED VIXCLS.",
+      "deviation": 0.0
+    },
+    {
+      "name": "hy_oas_spread_pct",
+      "value": [
+        [
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2,
+          2.2
+        ],
+        [
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8
+        ],
+        [
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5,
+          6.5
+        ],
+        [
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8
+        ],
+        [
+          7.5,
+          7.5,
+          7.5,
+          7.5,
+          7.5,
+          7.5,
+          7.5,
+          7.5,
+          7.5,
+          7.5
+        ],
+        [
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0,
+          14.0
+        ],
+        [
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2
+        ],
+        [
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5,
+          2.5
+        ]
+      ],
+      "description": "RAW L4 MARKETS — ICE BofA US High Yield Option-Adjusted Spread (%). The credit cycle barometer. Converted to credit_spread = hy_oas_spread_pct / 100 which drives drawdown risk across equities, fixed income, and real assets. HY spread > 5% signals credit stress; > 8% signals acute distress. Simultaneously hurts fixed income (via fi_credit_haircut) and provides credit alpha for alternatives strategies. Source: FRED BAMLH0A0HYM2.",
+      "deviation": 0.0
+    },
+    {
+      "name": "tips_breakeven_10y_pct",
+      "value": [
+        [
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8
+        ],
+        [
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8
+        ],
+        [
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2,
+          4.2
+        ],
+        [
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4
+        ],
+        [
+          1.6,
+          1.6,
+          1.6,
+          1.6,
+          1.6,
+          1.6,
+          1.6,
+          1.6,
+          1.6,
+          1.6
+        ],
+        [
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9,
+          1.9
+        ],
+        [
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8,
+          3.8
+        ],
+        [
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8
+        ]
+      ],
+      "description": "RAW L4 MARKETS — 10-Year TIPS Breakeven Inflation Rate (%). Market-implied forward inflation expectation — arguably more predictive than trailing CPI for investment decisions. Converted to inflation_expectations. When tips_breakeven_10y_pct > cpi_yoy_pct, the market anticipates accelerating inflation — a real assets tailwind and fixed income headwind. Source: FRED T10YIE.",
+      "deviation": 0.0
+    },
+    {
+      "name": "consumer_confidence_idx",
+      "value": [
+        [
+          95.0,
+          95.0,
+          95.0,
+          95.0,
+          95.0,
+          95.0,
+          95.0,
+          95.0,
+          95.0,
+          95.0
+        ],
+        [
+          78.0,
+          78.0,
+          78.0,
+          78.0,
+          78.0,
+          78.0,
+          78.0,
+          78.0,
+          78.0,
+          78.0
+        ],
+        [
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0
+        ],
+        [
+          82.0,
+          82.0,
+          82.0,
+          82.0,
+          82.0,
+          82.0,
+          82.0,
+          82.0,
+          82.0,
+          82.0
+        ],
+        [
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0
+        ],
+        [
+          42.0,
+          42.0,
+          42.0,
+          42.0,
+          42.0,
+          42.0,
+          42.0,
+          42.0,
+          42.0,
+          42.0
+        ],
+        [
+          68.0,
+          68.0,
+          68.0,
+          68.0,
+          68.0,
+          68.0,
+          68.0,
+          68.0,
+          68.0,
+          68.0
+        ],
+        [
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0,
+          90.0
+        ]
+      ],
+      "description": "RAW L4 MARKETS — University of Michigan Consumer Sentiment Index (1966Q1=100, typical range 50-110). Directly drives retail client acquisition: high confidence signals HNW households are receptive to new advisory relationships. Normalized to consumer_sentiment_factor = consumer_confidence_idx / 80 (80 = long-run neutral). At 100: +25% acquisition efficiency boost. At 55 (GFC trough): -31% acquisition drag. Source: FRED UMCSENT.",
+      "deviation": 0.0
+    },
+    {
+      "name": "ig_oas_spread_pct",
+      "value": [
+        [
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65,
+          0.65
+        ],
+        [
+          1.1,
+          1.1,
+          1.1,
+          1.1,
+          1.1,
+          1.1,
+          1.1,
+          1.1,
+          1.1,
+          1.1
+        ],
+        [
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4,
+          2.4
+        ],
+        [
+          0.85,
+          0.85,
+          0.85,
+          0.85,
+          0.85,
+          0.85,
+          0.85,
+          0.85,
+          0.85,
+          0.85
+        ],
+        [
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8,
+          2.8
+        ],
+        [
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5,
+          5.5
+        ],
+        [
+          1.4,
+          1.4,
+          1.4,
+          1.4,
+          1.4,
+          1.4,
+          1.4,
+          1.4,
+          1.4,
+          1.4
+        ],
+        [
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75,
+          0.75
+        ]
+      ],
+      "description": "RAW L4 MARKETS — ICE BofA US Corporate Bond Option-Adjusted Spread, investment grade (%). The investment-grade credit spread complements the HY spread: together they define the credit cycle position. ig_credit_spread = ig_oas_spread_pct / 100 feeds fixed income duration sensitivity. IG spread widening (above 1.5%) signals corporate balance sheet stress earlier than HY widening and is a canary for institutional mandate review risk. Source: FRED BAMLC0A0CM.",
+      "deviation": 0.0
+    },
+    {
+      "name": "china_caixin_pmi",
+      "value": [
+        [
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0
+        ],
+        [
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0
+        ],
+        [
+          46.0,
+          46.0,
+          46.0,
+          46.0,
+          46.0,
+          46.0,
+          46.0,
+          46.0,
+          46.0,
+          46.0
+        ],
+        [
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0
+        ],
+        [
+          47.0,
+          47.0,
+          47.0,
+          47.0,
+          47.0,
+          47.0,
+          47.0,
+          47.0,
+          47.0,
+          47.0
+        ],
+        [
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0
+        ],
+        [
+          56.0,
+          56.0,
+          56.0,
+          56.0,
+          56.0,
+          56.0,
+          56.0,
+          56.0,
+          56.0,
+          56.0
+        ],
+        [
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0
+        ]
+      ],
+      "description": "RAW L5 GLOBAL — Caixin China General Manufacturing PMI (50 = neutral, >50 = expansion). The single most influential leading indicator for global commodity demand and EM growth. Feeds global_growth_signal alongside European and EM PMIs. China PMI below 49 signals commodity demand destruction; above 53 signals a commodity supercycle impulse. Update monthly from Caixin/IHS Markit release.",
+      "deviation": 0.0
+    },
+    {
+      "name": "europe_composite_pmi",
+      "value": [
+        [
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0
+        ],
+        [
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0,
+          52.0
+        ],
+        [
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0,
+          43.0
+        ],
+        [
+          51.0,
+          51.0,
+          51.0,
+          51.0,
+          51.0,
+          51.0,
+          51.0,
+          51.0,
+          51.0,
+          51.0
+        ],
+        [
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0
+        ],
+        [
+          41.0,
+          41.0,
+          41.0,
+          41.0,
+          41.0,
+          41.0,
+          41.0,
+          41.0,
+          41.0,
+          41.0
+        ],
+        [
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0,
+          50.0
+        ],
+        [
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0,
+          54.0
+        ]
+      ],
+      "description": "RAW L5 GLOBAL — S&P Global Eurozone Composite PMI (50 = neutral). Captures manufacturing + services activity across the Eurozone. Sustained below-50 readings signal European recession which spills into global credit spreads and reduces institutional mandate activity from European-domiciled pension allocators. Feeds global_growth_signal. Update monthly from S&P Global PMI release.",
+      "deviation": 0.0
+    },
+    {
+      "name": "global_supply_chain_pressure",
+      "value": [
+        [
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8,
+          -0.8
+        ],
+        [
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3,
+          0.3
+        ],
+        [
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8,
+          1.8
+        ],
+        [
+          -0.1,
+          -0.1,
+          -0.1,
+          -0.1,
+          -0.1,
+          -0.1,
+          -0.1,
+          -0.1,
+          -0.1,
+          -0.1
+        ],
+        [
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5
+        ],
+        [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        [
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2
+        ],
+        [
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5,
+          -0.5
+        ]
+      ],
+      "description": "RAW L5 GLOBAL — NY Fed Global Supply Chain Pressure Index (GSCPI, standard deviations from historical mean). Zero = historically normal supply chain conditions; +2 = severe stress (2021-2022 COVID disruption peak was +4.3). Feeds supply_chain_disruption: elevated GSCPI is simultaneously inflationary (boosts real assets via supply_chain_beta) and a margin headwind for equities via cost-push pressure. Source: FRED GSCPI.",
+      "deviation": 0.0
+    },
+    {
+      "name": "em_composite_pmi",
+      "value": [
+        [
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0,
+          55.0
+        ],
+        [
+          53.0,
+          53.0,
+          53.0,
+          53.0,
+          53.0,
+          53.0,
+          53.0,
+          53.0,
+          53.0,
+          53.0
+        ],
+        [
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0,
+          45.0
+        ],
+        [
+          51.0,
+          51.0,
+          51.0,
+          51.0,
+          51.0,
+          51.0,
+          51.0,
+          51.0,
+          51.0,
+          51.0
+        ],
+        [
+          46.0,
+          46.0,
+          46.0,
+          46.0,
+          46.0,
+          46.0,
+          46.0,
+          46.0,
+          46.0,
+          46.0
+        ],
+        [
+          42.0,
+          42.0,
+          42.0,
+          42.0,
+          42.0,
+          42.0,
+          42.0,
+          42.0,
+          42.0,
+          42.0
+        ],
+        [
+          57.0,
+          57.0,
+          57.0,
+          57.0,
+          57.0,
+          57.0,
+          57.0,
+          57.0,
+          57.0,
+          57.0
+        ],
+        [
+          56.0,
+          56.0,
+          56.0,
+          56.0,
+          56.0,
+          56.0,
+          56.0,
+          56.0,
+          56.0,
+          56.0
+        ]
+      ],
+      "description": "RAW L5 GLOBAL — Emerging Market Composite PMI (50 = neutral). Aggregate of EM manufacturing and services activity. Strong EM growth is a tailwind for alternatives (global macro / EM equity strategies) and commodities demand. Blended with china_caixin_pmi and europe_composite_pmi into global_growth_signal. Update monthly from J.P. Morgan Global PMI release.",
+      "deviation": 0.0
+    },
+    {
+      "name": "interest_rate",
+      "value": 0.0533,
+      "description": "DERIVED — Annual policy rate as decimal. Converted from federal_funds_rate_pct / 100. This is the single most upstream variable in the model: it sets the hurdle_rate for performance fees, drives fixed_income_monthly_return, and determines the real_rate (interest_rate - inflation_expectations) which is the core discount rate for all asset valuations.",
+      "operation": "federal_funds_rate_pct / 100"
+    },
+    {
+      "name": "inflation_rate",
+      "value": 0.032,
+      "description": "DERIVED — Annual CPI inflation as decimal. Converted from cpi_yoy_pct / 100. Erodes real AUM value across all strategies, compresses client satisfaction (real_portfolio_return = portfolio_return - inflation_rate/12), and feeds commodity_inflation_pressure. The central variable of stagflation scenarios: when inflation_rate > interest_rate, real yields turn negative and fixed income bleeds.",
+      "operation": "cpi_yoy_pct / 100"
+    },
+    {
+      "name": "m2_growth_rate",
+      "value": 0.005,
+      "description": "DERIVED — Annual M2 money supply growth as decimal. Converted from m2_growth_pct / 100. Positive M2 growth = monetary accommodation = equity multiple expansion (liquidity_impulse channel). The 2022-2023 M2 contraction (-4% YoY) was unprecedented since the 1930s and is a key driver of the liquidity headwind for alternatives via alt_liquidity_beta.",
+      "operation": "m2_growth_pct / 100"
+    },
+    {
+      "name": "yield_curve_slope",
+      "value": 0.0043,
+      "description": "DERIVED — 10Y-2Y spread as decimal. Converted from yield_curve_spread_pct / 100. Negative values = inverted yield curve = recession_risk activation. Positive values add carry benefit to fixed income (fi_carry_benefit) and a modest equity tailwind (yield_curve_equity_beta). The yield curve slope is the primary input to the recession_risk regime signal.",
+      "operation": "yield_curve_spread_pct / 100"
+    },
+    {
+      "name": "credit_spread",
+      "value": 0.0312,
+      "description": "DERIVED — High-yield OAS as annual decimal. Converted from hy_oas_spread_pct / 100. Drives drawdown_risk flows for equities (credit sensitivity 0.10), fixed income (0.15), and real assets (0.05). Also provides credit alpha for alternatives via alt_credit_alpha — distressed strategies capture spread widening as a return source. Current 312 bps reflects a benign credit cycle.",
+      "operation": "hy_oas_spread_pct / 100"
+    },
+    {
+      "name": "ig_credit_spread",
+      "value": 0.0095,
+      "description": "DERIVED — Investment-grade OAS as annual decimal. Converted from ig_oas_spread_pct / 100. Supplements the HY credit_spread in the financial_stress_index. IG spread widening above 0.015 (150 bps) historically precedes HY blowout by 2-3 months — an early warning canary in the model's stress detection architecture.",
+      "operation": "ig_oas_spread_pct / 100"
+    },
+    {
+      "name": "employment_rate",
+      "value": 0.959,
+      "description": "DERIVED — Economy-wide employment rate as decimal. Converted from 1 - unemployment_rate_pct / 100. Feeds equity_monthly_return via equity_employment_beta: higher employment = stronger consumer spending = better corporate revenue = higher equity returns. Also proxies HNW household financial health for retail client acquisition.",
+      "operation": "1 - unemployment_rate_pct / 100"
+    },
+    {
+      "name": "gdp_growth_rate",
+      "value": 0.028,
+      "description": "DERIVED — Annual real GDP growth as decimal. Converted from gdp_growth_annualized_pct / 100. Feeds equity returns (equity_gdp_amplifier = 2.0x), real asset returns (real_gdp_beta = 0.5), and drives the demand side of commodity pricing. Negative GDP is the defining characteristic of recession scenarios: GDP < -0.01 amplifies recession_risk and triggers the equity penalty.",
+      "operation": "gdp_growth_annualized_pct / 100"
+    },
+    {
+      "name": "fx_volatility",
+      "value": 0.135,
+      "description": "DERIVED — Currency volatility proxy as decimal. Converted from vix_index / 100. VIX is used as the FX vol input because equity implied volatility and realized FX volatility are highly correlated during stress episodes. Feeds alternatives_monthly_return (alt_fx_drag) and alternatives_drawdown_risk. VIX 30 = 0.30 fx_volatility — the level where alternatives drawdown risk becomes material.",
+      "operation": "vix_index / 100"
+    },
+    {
+      "name": "inflation_expectations",
+      "value": 0.0232,
+      "description": "DERIVED — Market-implied 10Y forward inflation as decimal. Converted from tips_breakeven_10y_pct / 100. Used to compute real_rate = interest_rate - inflation_expectations, which is the true discount rate for long-duration assets. When inflation_expectations > inflation_rate, the market is pricing in inflation acceleration — a real assets tailwind not yet visible in trailing CPI.",
+      "operation": "tips_breakeven_10y_pct / 100"
+    },
+    {
+      "name": "oil_normalized",
+      "value": 0.981,
+      "description": "DERIVED — WTI crude oil price normalized to $80/barrel baseline. At $80, oil_normalized = 1.0 (neutral). Above 1.0 = inflationary tailwind for real assets and commodity_inflation_pressure; below 1.0 = deflationary signal that reduces real asset returns via real_oil_sensitivity. $120 oil → oil_normalized = 1.5 → real assets get +2% annual boost from the oil term.",
+      "operation": "oil_price_wti_usd / 80"
+    },
+    {
+      "name": "consumer_sentiment_factor",
+      "value": 0.9,
+      "description": "DERIVED — Consumer sentiment as a multiplier on retail client acquisition. Normalized to Michigan CSI 80 = 1.0 (neutral). At current 72: 0.9 → 10% acquisition drag. At 2021 peak (88): 1.1 → 10% boost. At 2008 trough (55): 0.69 → 31% drag. Multiplies retail_acquisition flow — the same marketing budget acquires fewer clients in low-confidence environments.",
+      "operation": "consumer_confidence_idx / 80"
+    },
+    {
+      "name": "real_estate_cap_rate",
+      "value": 0.055,
+      "description": "STATIC — Property capitalization rate (5.5% baseline). Primary driver of real_assets_monthly_return income yield component. Rising cap rates (rate shock: 7.5%) compress real estate NAV even as income rises. Can be connected to MSCI Real Estate or Green Street cap rate APIs when available. Update manually quarterly.",
+      "deviation": 0.0
+    },
+    {
+      "name": "supply_chain_disruption",
+      "value": 0.1,
+      "description": "SIGNAL — Supply chain stress index (0 = normal, >1 = severe). Blends GSCPI (NY Fed) with copper price deviation from baseline (copper above $4/lb signals commodity tightness). Feeds financial_stress_index and real_assets_monthly_return via real_supply_chain_beta: supply chain stress is simultaneously inflationary (real asset tailwind) and a margin headwind for equities.",
+      "operation": "global_supply_chain_pressure * 0.5 + (copper_price_usd_lb / 4.0 - 1) * 0.2"
+    },
+    {
+      "name": "recession_risk",
+      "value": 0.0,
+      "description": "SIGNAL — Recession probability proxy (0 = expansion, 1 = full recession). Activated by two independent channels: (1) inverted yield curve — each 10bp of inversion adds 0.03 to recession risk (max effective around -50bp inversion = 0.15); (2) rising unemployment above 5% — the Sahm Rule proxy. At current (slope positive, unemployment 4.1%): recession_risk = 0. In 2022 inversion (-80bp): recession_risk = 0.24.",
+      "operation": "(yield_curve_slope < 0) * (-yield_curve_slope * 3) + (unemployment_rate_pct > 5.0) * (unemployment_rate_pct - 5.0) * 0.1"
+    },
+    {
+      "name": "global_growth_signal",
+      "value": 0.034,
+      "description": "SIGNAL — Global economic momentum (0 = stagnation, positive = expansion, negative = contraction). Average of China Caixin, Eurozone Composite, and EM PMIs normalized to 50 = neutral. Each 1-point above 50 across all PMIs adds ~0.02 to global equity returns. Global PMI below 49 (signal < -0.02) signals coordinated global slowdown — a rare but powerful drawdown driver.",
+      "operation": "(china_caixin_pmi + europe_composite_pmi + em_composite_pmi) / 3 / 50 - 1"
+    },
+    {
+      "name": "commodity_inflation_pressure",
+      "value": -0.008,
+      "description": "SIGNAL — Net commodity price inflation signal relative to baselines (oil $80, wheat $6, gas $3). Positive = above-baseline commodity prices are pushing inflation higher (real asset tailwind, fixed income headwind). Negative = deflationary commodity backdrop. Oil has highest weight (40%), wheat (15%), natural gas (10%). At current (oil $78.5, wheat $5.85, gas $2.1): net deflationary -0.8%.",
+      "operation": "(oil_normalized - 1) * 0.4 + (wheat_price_usd_bu / 6.0 - 1) * 0.15 + (natural_gas_price_mmbtu / 3.0 - 1) * 0.1"
+    },
+    {
+      "name": "real_rate",
+      "value": 0.03,
+      "description": "SIGNAL — Real interest rate (interest_rate - inflation_expectations). The fundamental discount rate for all long-duration assets. Positive real rates (current: +3.0%) are a structural headwind for equity multiples and real estate valuations — the 2022-2023 real rate shock from negative to +2.5% was the key driver of the worst fixed income drawdown in 40 years.",
+      "operation": "interest_rate - inflation_expectations"
+    },
+    {
+      "name": "agricultural_supply_signal",
+      "value": 0.0,
+      "description": "SIGNAL — Corn planting vs 90M acre baseline (negative = supply shortage risk, positive = abundance). Derived from USDA NASS corn planted acres. Below -0.05 (< 85.5M acres) signals future food supply tightness 6-12 months forward, amplifying commodity_inflation_pressure. This is the 'crop seeding index' — the type of alternative data only systematic quants and commodity desks typically monitor.",
+      "operation": "corn_planted_acres_m / 90.0 - 1"
+    },
+    {
+      "name": "financial_stress_index",
+      "value": 0.56,
+      "description": "SIGNAL — Composite financial stress indicator (0 = benign, >1 = stress, >2 = acute). Weighted blend of: credit spread (×10 weight — widening HY spreads are the primary stress signal), VIX level (×0.02 — volatility regime), yield curve inversion premium (negative slope adds stress), and supply chain disruption. Feeds financial_stress_drag on equity returns. Current: 0.312 + 0.27 - 0.013 + 0.05 = 0.62.",
+      "operation": "credit_spread * 10 + vix_index * 0.02 - yield_curve_slope * 3 + supply_chain_disruption * 0.5"
+    },
+    {
+      "name": "yield_curve_equity_beta",
+      "value": 0.03,
+      "description": "BETA — Annual equity return contribution per unit of yield_curve_slope (decimal pp). At +43bp slope: adds 0.0013/year to equity returns. At -80bp inversion: subtracts 0.0024/year BEFORE the recession_risk penalty fires. Combined, yield curve inversion is one of the strongest risk-off signals in the model.",
+      "deviation": 0.0
+    },
+    {
+      "name": "recession_equity_penalty",
+      "value": 0.15,
+      "description": "BETA — Annual equity return haircut per unit of recession_risk (0-1 scale). At recession_risk = 0.5: subtracts 7.5% from annual equity return. At recession_risk = 1.0 (full recession): 15% penalty models the historical average equity drawdown from NBER recession onset through the first year. Calibrated to 2001 and 2008 recessions.",
+      "deviation": 0.0
+    },
+    {
+      "name": "global_equity_sensitivity",
+      "value": 0.02,
+      "description": "BETA — Annual equity return contribution per unit of global_growth_signal. At signal=+0.034 (current): adds 0.068% to annual equity returns — modest but directionally correct. During 2020-2021 global reopening (PMIs near 56, signal ~+0.12): adds 0.24% annual — meaningful. During 2015-2016 China hard landing scare (signal -0.04): subtracts 0.08%.",
+      "deviation": 0.0
+    },
+    {
+      "name": "financial_stress_drag",
+      "value": 0.005,
+      "description": "BETA — Annual equity return drag per unit of financial_stress_index. At current stress=0.56: drags -0.28% from equity returns annually. At acute stress (index=2.5, GFC-level): -1.25% annual drag. Combined with recession_equity_penalty in stress scenarios, equity returns compress significantly — correctly simulating the dual headwind of valuation contraction and credit market dysfunction.",
+      "deviation": 0.0
+    },
+    {
+      "name": "fi_carry_benefit",
+      "value": 0.02,
+      "description": "BETA — Annual fixed income return benefit per unit of yield_curve_slope (decimal pp). Steeper yield curve generates better carry for fixed income strategies: at +43bp slope, adds 0.086% annual. At +150bp (steep curve): adds 0.30% annual — models the roll-down return benefit of holding bonds in a positively-sloped curve environment. Zero or negative when curve is flat/inverted.",
+      "deviation": 0.0
+    },
+    {
+      "name": "alt_commodity_beta",
+      "value": 0.08,
+      "description": "BETA — Annual alternatives return contribution per unit of commodity_inflation_pressure signal. Commodity trading advisors (CTAs), commodity-linked hedge funds, and managed futures — major components of the alternatives allocation — benefit directly from commodity price trends. At current signal=-0.008: drags -0.064% annual. At 2022 commodity spike (signal=+0.40): adds +3.2% annual.",
+      "deviation": 0.0
+    },
+    {
+      "name": "alt_liquidity_beta",
+      "value": 0.3,
+      "description": "BETA — Annual alternatives return contribution per unit of m2_growth_rate. Liquidity expansion (M2 growth) is the primary driver of multiple expansion and risk appetite that flows disproportionately into alternative strategies. At 8% M2 growth (2020-2021 QE): adds 2.4% annual to alternatives — consistent with the observed performance. At -4% M2 contraction (2022-2023): subtracts 1.2% annual.",
+      "deviation": 0.0
+    },
+    {
+      "name": "real_oil_sensitivity",
+      "value": 0.04,
+      "description": "BETA — Annual real assets return contribution per unit of (oil_normalized - 1). Oil above $80 (oil_normalized > 1.0) directly boosts real assets via energy infrastructure, oil royalties, commodity-linked REITs, and resource equities in the real assets allocation. At $120 oil (normalized=1.5): +2.0% annual — significant in the context of a 5.5% cap rate base. At $50 oil (normalized=0.625): -1.5% annual drag.",
+      "deviation": 0.0
+    },
+    {
+      "name": "real_supply_chain_beta",
+      "value": 0.02,
+      "description": "BETA — Annual real assets return contribution per unit of supply_chain_disruption. Supply chain stress is inflationary — it translates into higher infrastructure replacement costs, stronger commodity pricing power, and elevated port/logistics REIT revenues. During 2021-2022 supply chain peak (disruption ~1.5): added +3.0% annual to real asset returns, consistent with the observed REIT and infrastructure outperformance.",
+      "deviation": 0.0
+    },
+    {
+      "name": "equities_aum",
+      "value": [
+        [
+          30000000.0,
+          30000000.0,
+          35000000.0,
+          40000000.0,
+          20000000.0,
+          55000000.0,
+          5000000.0,
+          35000000.0,
+          25000000.0,
+          60000000.0
+        ],
+        [
+          30000000.0,
+          30000000.0,
+          35000000.0,
+          40000000.0,
+          20000000.0,
+          55000000.0,
+          5000000.0,
+          35000000.0,
+          25000000.0,
+          60000000.0
+        ],
+        [
+          30000000.0,
+          30000000.0,
+          35000000.0,
+          40000000.0,
+          20000000.0,
+          55000000.0,
+          5000000.0,
+          35000000.0,
+          25000000.0,
+          60000000.0
+        ],
+        [
+          30000000.0,
+          30000000.0,
+          35000000.0,
+          40000000.0,
+          20000000.0,
+          55000000.0,
+          5000000.0,
+          35000000.0,
+          25000000.0,
+          60000000.0
+        ],
+        [
+          30000000.0,
+          30000000.0,
+          35000000.0,
+          40000000.0,
+          20000000.0,
+          55000000.0,
+          5000000.0,
+          35000000.0,
+          25000000.0,
+          60000000.0
+        ],
+        [
+          30000000.0,
+          30000000.0,
+          35000000.0,
+          40000000.0,
+          20000000.0,
+          55000000.0,
+          5000000.0,
+          35000000.0,
+          25000000.0,
+          60000000.0
+        ],
+        [
+          30000000.0,
+          30000000.0,
+          35000000.0,
+          40000000.0,
+          20000000.0,
+          55000000.0,
+          5000000.0,
+          35000000.0,
+          25000000.0,
+          60000000.0
+        ],
+        [
+          30000000.0,
+          30000000.0,
+          35000000.0,
+          40000000.0,
+          20000000.0,
+          55000000.0,
+          5000000.0,
+          35000000.0,
+          25000000.0,
+          60000000.0
+        ]
+      ],
+      "description": "PORTFOLIO — AUM in the equities sub-portfolio ($). 55% of total AUM at t=0. Returns driven by 8-factor equity_monthly_return model: equity_risk_premium, GDP growth, employment, inflation, yield curve, recession risk, global PMI, and financial stress. Now sensitive to real-time macro regime via all 5 data layers.",
+      "deviation": 0.12,
+      "operation": "equities_aum + (equity_gross_return + equity_inflation_erosion + equity_drawdown_risk + equity_rebalancing + equity_client_flows)"
+    },
+    {
+      "name": "fixed_income_aum",
+      "value": [
+        [
+          55000000.0,
+          15000000.0,
+          15000000.0,
+          30000000.0,
+          65000000.0,
+          25000000.0,
+          80000000.0,
+          30000000.0,
+          10000000.0,
+          25000000.0
+        ],
+        [
+          55000000.0,
+          15000000.0,
+          15000000.0,
+          30000000.0,
+          65000000.0,
+          25000000.0,
+          80000000.0,
+          30000000.0,
+          10000000.0,
+          25000000.0
+        ],
+        [
+          55000000.0,
+          15000000.0,
+          15000000.0,
+          30000000.0,
+          65000000.0,
+          25000000.0,
+          80000000.0,
+          30000000.0,
+          10000000.0,
+          25000000.0
+        ],
+        [
+          55000000.0,
+          15000000.0,
+          15000000.0,
+          30000000.0,
+          65000000.0,
+          25000000.0,
+          80000000.0,
+          30000000.0,
+          10000000.0,
+          25000000.0
+        ],
+        [
+          55000000.0,
+          15000000.0,
+          15000000.0,
+          30000000.0,
+          65000000.0,
+          25000000.0,
+          80000000.0,
+          30000000.0,
+          10000000.0,
+          25000000.0
+        ],
+        [
+          55000000.0,
+          15000000.0,
+          15000000.0,
+          30000000.0,
+          65000000.0,
+          25000000.0,
+          80000000.0,
+          30000000.0,
+          10000000.0,
+          25000000.0
+        ],
+        [
+          55000000.0,
+          15000000.0,
+          15000000.0,
+          30000000.0,
+          65000000.0,
+          25000000.0,
+          80000000.0,
+          30000000.0,
+          10000000.0,
+          25000000.0
+        ],
+        [
+          55000000.0,
+          15000000.0,
+          15000000.0,
+          30000000.0,
+          65000000.0,
+          25000000.0,
+          80000000.0,
+          30000000.0,
+          10000000.0,
+          25000000.0
+        ]
+      ],
+      "description": "PORTFOLIO — AUM in the fixed income sub-portfolio ($). 30% of total AUM at t=0. Now driven by live FRED data: interest_rate from FEDFUNDS, credit_spread from HY OAS, inflation_rate from CPI, yield_curve carry benefit from T10Y2Y. The stagflation bond trap (negative real yield) is detected automatically when live CPI exceeds live Fed Funds rate.",
+      "deviation": 0.04,
+      "operation": "fixed_income_aum + (fixed_income_gross_return + fixed_income_inflation_erosion + fixed_income_drawdown_risk + fixed_income_rebalancing + fixed_income_client_flows)"
+    },
+    {
+      "name": "alternatives_aum",
+      "value": [
+        [
+          10000000.0,
+          40000000.0,
+          35000000.0,
+          20000000.0,
+          8000000.0,
+          12000000.0,
+          10000000.0,
+          25000000.0,
+          55000000.0,
+          8000000.0
+        ],
+        [
+          10000000.0,
+          40000000.0,
+          35000000.0,
+          20000000.0,
+          8000000.0,
+          12000000.0,
+          10000000.0,
+          25000000.0,
+          55000000.0,
+          8000000.0
+        ],
+        [
+          10000000.0,
+          40000000.0,
+          35000000.0,
+          20000000.0,
+          8000000.0,
+          12000000.0,
+          10000000.0,
+          25000000.0,
+          55000000.0,
+          8000000.0
+        ],
+        [
+          10000000.0,
+          40000000.0,
+          35000000.0,
+          20000000.0,
+          8000000.0,
+          12000000.0,
+          10000000.0,
+          25000000.0,
+          55000000.0,
+          8000000.0
+        ],
+        [
+          10000000.0,
+          40000000.0,
+          35000000.0,
+          20000000.0,
+          8000000.0,
+          12000000.0,
+          10000000.0,
+          25000000.0,
+          55000000.0,
+          8000000.0
+        ],
+        [
+          10000000.0,
+          40000000.0,
+          35000000.0,
+          20000000.0,
+          8000000.0,
+          12000000.0,
+          10000000.0,
+          25000000.0,
+          55000000.0,
+          8000000.0
+        ],
+        [
+          10000000.0,
+          40000000.0,
+          35000000.0,
+          20000000.0,
+          8000000.0,
+          12000000.0,
+          10000000.0,
+          25000000.0,
+          55000000.0,
+          8000000.0
+        ],
+        [
+          10000000.0,
+          40000000.0,
+          35000000.0,
+          20000000.0,
+          8000000.0,
+          12000000.0,
+          10000000.0,
+          25000000.0,
+          55000000.0,
+          8000000.0
+        ]
+      ],
+      "description": "PORTFOLIO — AUM in alternatives (hedge funds, private equity, CTAs, commodities). 10% of total AUM. Now includes commodity_inflation_pressure beta (Alpha Vantage oil/wheat/gas) and M2 liquidity beta (FRED M2SL) — giving the alternatives sleeve live sensitivity to the commodity cycle and monetary accommodation. CTAs benefit when commodities trend; macro funds benefit from yield curve divergence.",
+      "deviation": 0.15,
+      "operation": "alternatives_aum + (alternatives_gross_return + alternatives_inflation_erosion + alternatives_drawdown_risk + alternatives_rebalancing + alternatives_client_flows)"
+    },
+    {
+      "name": "real_assets_aum",
+      "value": [
+        [
+          5000000.0,
+          15000000.0,
+          15000000.0,
+          10000000.0,
+          7000000.0,
+          8000000.0,
+          5000000.0,
+          10000000.0,
+          10000000.0,
+          7000000.0
+        ],
+        [
+          5000000.0,
+          15000000.0,
+          15000000.0,
+          10000000.0,
+          7000000.0,
+          8000000.0,
+          5000000.0,
+          10000000.0,
+          10000000.0,
+          7000000.0
+        ],
+        [
+          5000000.0,
+          15000000.0,
+          15000000.0,
+          10000000.0,
+          7000000.0,
+          8000000.0,
+          5000000.0,
+          10000000.0,
+          10000000.0,
+          7000000.0
+        ],
+        [
+          5000000.0,
+          15000000.0,
+          15000000.0,
+          10000000.0,
+          7000000.0,
+          8000000.0,
+          5000000.0,
+          10000000.0,
+          10000000.0,
+          7000000.0
+        ],
+        [
+          5000000.0,
+          15000000.0,
+          15000000.0,
+          10000000.0,
+          7000000.0,
+          8000000.0,
+          5000000.0,
+          10000000.0,
+          10000000.0,
+          7000000.0
+        ],
+        [
+          5000000.0,
+          15000000.0,
+          15000000.0,
+          10000000.0,
+          7000000.0,
+          8000000.0,
+          5000000.0,
+          10000000.0,
+          10000000.0,
+          7000000.0
+        ],
+        [
+          5000000.0,
+          15000000.0,
+          15000000.0,
+          10000000.0,
+          7000000.0,
+          8000000.0,
+          5000000.0,
+          10000000.0,
+          10000000.0,
+          7000000.0
+        ],
+        [
+          5000000.0,
+          15000000.0,
+          15000000.0,
+          10000000.0,
+          7000000.0,
+          8000000.0,
+          5000000.0,
+          10000000.0,
+          10000000.0,
+          7000000.0
+        ]
+      ],
+      "description": "PORTFOLIO — AUM in real assets (real estate, infrastructure, commodities). 5% of total AUM. Now includes live oil price sensitivity (Alpha Vantage WTI via real_oil_sensitivity) and supply chain disruption beta (FRED GSCPI via real_supply_chain_beta). In commodity supercycles or supply chain crises, this sleeve becomes the dominant inflation hedge — visible in real-time through the live data connections.",
+      "deviation": 0.06,
+      "operation": "real_assets_aum + (real_assets_gross_return + real_assets_inflation_partial_erosion + real_assets_drawdown_risk + real_assets_rebalancing + real_assets_client_flows)"
+    },
+    {
+      "name": "retail_clients",
+      "value": [
+        [
+          0.0,
+          20.0,
+          15.0,
+          0.0,
+          0.0,
+          150.0,
+          0.0,
+          30.0,
+          25.0,
+          300.0
+        ],
+        [
+          0.0,
+          20.0,
+          15.0,
+          0.0,
+          0.0,
+          150.0,
+          0.0,
+          30.0,
+          25.0,
+          300.0
+        ],
+        [
+          0.0,
+          20.0,
+          15.0,
+          0.0,
+          0.0,
+          150.0,
+          0.0,
+          30.0,
+          25.0,
+          300.0
+        ],
+        [
+          0.0,
+          20.0,
+          15.0,
+          0.0,
+          0.0,
+          150.0,
+          0.0,
+          30.0,
+          25.0,
+          300.0
+        ],
+        [
+          0.0,
+          20.0,
+          15.0,
+          0.0,
+          0.0,
+          150.0,
+          0.0,
+          30.0,
+          25.0,
+          300.0
+        ],
+        [
+          0.0,
+          20.0,
+          15.0,
+          0.0,
+          0.0,
+          150.0,
+          0.0,
+          30.0,
+          25.0,
+          300.0
+        ],
+        [
+          0.0,
+          20.0,
+          15.0,
+          0.0,
+          0.0,
+          150.0,
+          0.0,
+          30.0,
+          25.0,
+          300.0
+        ],
+        [
+          0.0,
+          20.0,
+          15.0,
+          0.0,
+          0.0,
+          150.0,
+          0.0,
+          30.0,
+          25.0,
+          300.0
+        ]
+      ],
+      "description": "CLIENTS — Active HNW retail accounts. Acquisition now multiplied by consumer_sentiment_factor (FRED UMCSENT): in low-confidence environments, even high marketing spend acquires fewer clients. Each client contributes $250k AUM at 1.5% fee. Churn accelerates non-linearly below the 60-point satisfaction threshold.",
+      "deviation": 0.08,
+      "operation": "retail_clients + (retail_acquisition + retail_churn)"
+    },
+    {
+      "name": "institutional_clients",
+      "value": [
+        [
+          12.0,
+          6.0,
+          4.0,
+          5.0,
+          10.0,
+          8.0,
+          6.0,
+          8.0,
+          8.0,
+          5.0
+        ],
+        [
+          12.0,
+          6.0,
+          4.0,
+          5.0,
+          10.0,
+          8.0,
+          6.0,
+          8.0,
+          8.0,
+          5.0
+        ],
+        [
+          12.0,
+          6.0,
+          4.0,
+          5.0,
+          10.0,
+          8.0,
+          6.0,
+          8.0,
+          8.0,
+          5.0
+        ],
+        [
+          12.0,
+          6.0,
+          4.0,
+          5.0,
+          10.0,
+          8.0,
+          6.0,
+          8.0,
+          8.0,
+          5.0
+        ],
+        [
+          12.0,
+          6.0,
+          4.0,
+          5.0,
+          10.0,
+          8.0,
+          6.0,
+          8.0,
+          8.0,
+          5.0
+        ],
+        [
+          12.0,
+          6.0,
+          4.0,
+          5.0,
+          10.0,
+          8.0,
+          6.0,
+          8.0,
+          8.0,
+          5.0
+        ],
+        [
+          12.0,
+          6.0,
+          4.0,
+          5.0,
+          10.0,
+          8.0,
+          6.0,
+          8.0,
+          8.0,
+          5.0
+        ],
+        [
+          12.0,
+          6.0,
+          4.0,
+          5.0,
+          10.0,
+          8.0,
+          6.0,
+          8.0,
+          8.0,
+          5.0
+        ]
+      ],
+      "description": "CLIENTS — Active institutional mandates (pension, endowment, family office). Each contributes $8M AUM at 0.8% fee. High deviation (20%): each departure is a discrete high-magnitude event. Institutional consultants trigger performance review when client_satisfaction < 70 for two consecutive periods.",
+      "deviation": 0.2,
+      "operation": "institutional_clients + (institutional_acquisition + institutional_churn)"
+    },
+    {
+      "name": "agency_cash",
+      "value": 3000000,
+      "description": "FIRM — Operating reserves and working capital ($). Inflows: management fees + performance fees (above hurdle_rate, computed from live FEDFUNDS). Outflows: analyst payroll + marketing + overhead. The live interest_rate from FRED means the performance fee hurdle adjusts automatically with Fed policy — in a high-rate environment (5.33%), performance fees require outperforming 5.33%/12 = 0.44%/month, much harder than the original 4.5% hurdle.",
+      "deviation": 0.05,
+      "operation": "agency_cash + (management_fee_revenue + performance_fee_revenue + payroll_expense + marketing_expense + overhead_expense + talent_acquisition_cost)"
+    },
+    {
+      "name": "analyst_headcount",
+      "value": 18,
+      "description": "TALENT — Full-time portfolio managers, analysts, and relationship managers. Target scales with AUM. Attrition rises when employee_satisfaction falls. Understaffing limits portfolio quality and client service; overstaffing strains agency_cash.",
+      "deviation": 0.05,
+      "operation": "analyst_headcount + (analyst_hiring + analyst_attrition)"
+    },
+    {
+      "name": "client_satisfaction",
+      "value": 75,
+      "description": "CLIENTS — Satisfaction score (0-100). Now driven by real returns computed from LIVE inflation (FRED CPI) and LIVE benchmark (equity risk premium vs hurdle from FEDFUNDS). Decays at satisfaction_decay_rate from rising expectations. Below 60 triggers retail churn; below 70 triggers institutional churn.",
+      "deviation": 0.08,
+      "operation": "client_satisfaction + (satisfaction_gain + satisfaction_decay + satisfaction_stress_decay + service_quality_drag + satisfaction_ceiling_flow + satisfaction_floor)"
+    },
+    {
+      "name": "brand_equity",
+      "value": 65,
+      "description": "FIRM — Brand and reputation score (0-100). Builds when satisfaction > 70 and performance_track_record is positive. Erodes passively + from underperformance + from churning clients. Multiplies acquisition efficiency for both channels. The performance flywheel: live macro signals → real portfolio returns → satisfaction → brand → acquisition → AUM → returns.",
+      "deviation": 0.06,
+      "operation": "brand_equity + (brand_ceiling_flow + brand_building + brand_erosion)",
+      "constraints": {
+        "min": 5
+      }
+    },
+    {
+      "name": "high_water_mark_aum",
+      "value": 100000000,
+      "description": "FIRM — All-time peak total AUM ($). Performance fees charged only when total_aum_aux meets or exceeds this mark (AIFMD/ISDA standard). Starts at $100M (= t=0 total AUM) and ratchets up one-directionally.",
+      "deviation": 0.0,
+      "operation": "high_water_mark_aum + (hwm_update)"
+    },
+    {
+      "name": "equity_risk_premium",
+      "value": 0.055,
+      "description": "STRATEGY — Structural annual equity excess return above risk-free (5.5%). Represents the long-run ERP as a scenario input. In the model, the effective ERP is augmented by the global_growth_signal, yield curve, recession risk, and financial stress factors — giving a time-varying effective ERP that responds to all 5 data layers while this remains the analyst's structural assumption.",
+      "deviation": 0.0
+    },
+    {
+      "name": "target_equity_allocation",
+      "value": [
+        [
+          0.3,
+          0.3,
+          0.35,
+          0.4,
+          0.2,
+          0.55,
+          0.05,
+          0.35,
+          0.25,
+          0.6
+        ],
+        [
+          0.3,
+          0.3,
+          0.35,
+          0.4,
+          0.2,
+          0.55,
+          0.05,
+          0.35,
+          0.25,
+          0.6
+        ],
+        [
+          0.3,
+          0.3,
+          0.35,
+          0.4,
+          0.2,
+          0.55,
+          0.05,
+          0.35,
+          0.25,
+          0.6
+        ],
+        [
+          0.3,
+          0.3,
+          0.35,
+          0.4,
+          0.2,
+          0.55,
+          0.05,
+          0.35,
+          0.25,
+          0.6
+        ],
+        [
+          0.3,
+          0.3,
+          0.35,
+          0.4,
+          0.2,
+          0.55,
+          0.05,
+          0.35,
+          0.25,
+          0.6
+        ],
+        [
+          0.3,
+          0.3,
+          0.35,
+          0.4,
+          0.2,
+          0.55,
+          0.05,
+          0.35,
+          0.25,
+          0.6
+        ],
+        [
+          0.3,
+          0.3,
+          0.35,
+          0.4,
+          0.2,
+          0.55,
+          0.05,
+          0.35,
+          0.25,
+          0.6
+        ],
+        [
+          0.3,
+          0.3,
+          0.35,
+          0.4,
+          0.2,
+          0.55,
+          0.05,
+          0.35,
+          0.25,
+          0.6
+        ]
+      ],
+      "description": "STRATEGY — Target portfolio weight for equities (50%). Rebalancing flows mean-revert equities_aum toward total_aum_aux * 0.50. Adjust to test conservative (lower equity) vs aggressive (higher equity) mandates. Must sum to 1.0 with the other three target allocations.",
+      "deviation": 0.0
+    },
+    {
+      "name": "target_fixed_income_allocation",
+      "value": [
+        [
+          0.55,
+          0.15,
+          0.15,
+          0.3,
+          0.65,
+          0.25,
+          0.8,
+          0.3,
+          0.1,
+          0.25
+        ],
+        [
+          0.55,
+          0.15,
+          0.15,
+          0.3,
+          0.65,
+          0.25,
+          0.8,
+          0.3,
+          0.1,
+          0.25
+        ],
+        [
+          0.55,
+          0.15,
+          0.15,
+          0.3,
+          0.65,
+          0.25,
+          0.8,
+          0.3,
+          0.1,
+          0.25
+        ],
+        [
+          0.55,
+          0.15,
+          0.15,
+          0.3,
+          0.65,
+          0.25,
+          0.8,
+          0.3,
+          0.1,
+          0.25
+        ],
+        [
+          0.55,
+          0.15,
+          0.15,
+          0.3,
+          0.65,
+          0.25,
+          0.8,
+          0.3,
+          0.1,
+          0.25
+        ],
+        [
+          0.55,
+          0.15,
+          0.15,
+          0.3,
+          0.65,
+          0.25,
+          0.8,
+          0.3,
+          0.1,
+          0.25
+        ],
+        [
+          0.55,
+          0.15,
+          0.15,
+          0.3,
+          0.65,
+          0.25,
+          0.8,
+          0.3,
+          0.1,
+          0.25
+        ],
+        [
+          0.55,
+          0.15,
+          0.15,
+          0.3,
+          0.65,
+          0.25,
+          0.8,
+          0.3,
+          0.1,
+          0.25
+        ]
+      ],
+      "description": "STRATEGY — Target portfolio weight for fixed income (30%). Raising this toward 0.5 models a conservative mandate. Combined with target_equity_allocation: 0.80 covers the two main liquid asset classes.",
+      "deviation": 0.0
+    },
+    {
+      "name": "target_alternatives_allocation",
+      "value": [
+        [
+          0.1,
+          0.4,
+          0.35,
+          0.2,
+          0.08,
+          0.12,
+          0.1,
+          0.25,
+          0.55,
+          0.08
+        ],
+        [
+          0.1,
+          0.4,
+          0.35,
+          0.2,
+          0.08,
+          0.12,
+          0.1,
+          0.25,
+          0.55,
+          0.08
+        ],
+        [
+          0.1,
+          0.4,
+          0.35,
+          0.2,
+          0.08,
+          0.12,
+          0.1,
+          0.25,
+          0.55,
+          0.08
+        ],
+        [
+          0.1,
+          0.4,
+          0.35,
+          0.2,
+          0.08,
+          0.12,
+          0.1,
+          0.25,
+          0.55,
+          0.08
+        ],
+        [
+          0.1,
+          0.4,
+          0.35,
+          0.2,
+          0.08,
+          0.12,
+          0.1,
+          0.25,
+          0.55,
+          0.08
+        ],
+        [
+          0.1,
+          0.4,
+          0.35,
+          0.2,
+          0.08,
+          0.12,
+          0.1,
+          0.25,
+          0.55,
+          0.08
+        ],
+        [
+          0.1,
+          0.4,
+          0.35,
+          0.2,
+          0.08,
+          0.12,
+          0.1,
+          0.25,
+          0.55,
+          0.08
+        ],
+        [
+          0.1,
+          0.4,
+          0.35,
+          0.2,
+          0.08,
+          0.12,
+          0.1,
+          0.25,
+          0.55,
+          0.08
+        ]
+      ],
+      "description": "STRATEGY — Target portfolio weight for alternatives (12%). Typical institutional endowment allocation. Higher alternatives exposure increases commodity and liquidity factor sensitivity — now directly live via Alpha Vantage and FRED M2SL data connections.",
+      "deviation": 0.0
+    },
+    {
+      "name": "target_real_assets_allocation",
+      "value": [
+        [
+          0.05,
+          0.15,
+          0.15,
+          0.1,
+          0.07,
+          0.08,
+          0.05,
+          0.1,
+          0.1,
+          0.07
+        ],
+        [
+          0.05,
+          0.15,
+          0.15,
+          0.1,
+          0.07,
+          0.08,
+          0.05,
+          0.1,
+          0.1,
+          0.07
+        ],
+        [
+          0.05,
+          0.15,
+          0.15,
+          0.1,
+          0.07,
+          0.08,
+          0.05,
+          0.1,
+          0.1,
+          0.07
+        ],
+        [
+          0.05,
+          0.15,
+          0.15,
+          0.1,
+          0.07,
+          0.08,
+          0.05,
+          0.1,
+          0.1,
+          0.07
+        ],
+        [
+          0.05,
+          0.15,
+          0.15,
+          0.1,
+          0.07,
+          0.08,
+          0.05,
+          0.1,
+          0.1,
+          0.07
+        ],
+        [
+          0.05,
+          0.15,
+          0.15,
+          0.1,
+          0.07,
+          0.08,
+          0.05,
+          0.1,
+          0.1,
+          0.07
+        ],
+        [
+          0.05,
+          0.15,
+          0.15,
+          0.1,
+          0.07,
+          0.08,
+          0.05,
+          0.1,
+          0.1,
+          0.07
+        ],
+        [
+          0.05,
+          0.15,
+          0.15,
+          0.1,
+          0.07,
+          0.08,
+          0.05,
+          0.1,
+          0.1,
+          0.07
+        ]
+      ],
+      "description": "STRATEGY — Target portfolio weight for real assets (8%). Primary inflation and supply chain hedge in the portfolio. Raising this in commodity supercycle or supply chain stress scenarios (GSCPI > 1.0) protects real AUM via the live oil and supply chain data connections. The four allocations must sum to 1.0.",
+      "deviation": 0.0
+    },
+    {
+      "name": "rebalancing_speed",
+      "value": 0.5,
+      "description": "STRATEGY — Fraction of allocation deviation corrected per year (50%). Higher speed = more frequent rebalancing between the four live-data-connected strategy sleeves.",
+      "deviation": 0.0
+    },
+    {
+      "name": "retail_management_fee_rate",
+      "value": [
+        [
+          0.0,
+          0.015,
+          0.01,
+          0.0,
+          0.0,
+          0.015,
+          0.0,
+          0.012,
+          0.012,
+          0.018
+        ],
+        [
+          0.0,
+          0.015,
+          0.01,
+          0.0,
+          0.0,
+          0.015,
+          0.0,
+          0.012,
+          0.012,
+          0.018
+        ],
+        [
+          0.0,
+          0.015,
+          0.01,
+          0.0,
+          0.0,
+          0.015,
+          0.0,
+          0.012,
+          0.012,
+          0.018
+        ],
+        [
+          0.0,
+          0.015,
+          0.01,
+          0.0,
+          0.0,
+          0.015,
+          0.0,
+          0.012,
+          0.012,
+          0.018
+        ],
+        [
+          0.0,
+          0.015,
+          0.01,
+          0.0,
+          0.0,
+          0.015,
+          0.0,
+          0.012,
+          0.012,
+          0.018
+        ],
+        [
+          0.0,
+          0.015,
+          0.01,
+          0.0,
+          0.0,
+          0.015,
+          0.0,
+          0.012,
+          0.012,
+          0.018
+        ],
+        [
+          0.0,
+          0.015,
+          0.01,
+          0.0,
+          0.0,
+          0.015,
+          0.0,
+          0.012,
+          0.012,
+          0.018
+        ],
+        [
+          0.0,
+          0.015,
+          0.01,
+          0.0,
+          0.0,
+          0.015,
+          0.0,
+          0.012,
+          0.012,
+          0.018
+        ]
+      ],
+      "description": "FEES — Annual management fee on retail AUM (1.5%). Standard HNW private wealth rate.",
+      "deviation": 0.0
+    },
+    {
+      "name": "institutional_management_fee_rate",
+      "value": [
+        [
+          0.006,
+          0.008,
+          0.007,
+          0.004,
+          0.005,
+          0.008,
+          0.004,
+          0.007,
+          0.008,
+          0.01
+        ],
+        [
+          0.006,
+          0.008,
+          0.007,
+          0.004,
+          0.005,
+          0.008,
+          0.004,
+          0.007,
+          0.008,
+          0.01
+        ],
+        [
+          0.006,
+          0.008,
+          0.007,
+          0.004,
+          0.005,
+          0.008,
+          0.004,
+          0.007,
+          0.008,
+          0.01
+        ],
+        [
+          0.006,
+          0.008,
+          0.007,
+          0.004,
+          0.005,
+          0.008,
+          0.004,
+          0.007,
+          0.008,
+          0.01
+        ],
+        [
+          0.006,
+          0.008,
+          0.007,
+          0.004,
+          0.005,
+          0.008,
+          0.004,
+          0.007,
+          0.008,
+          0.01
+        ],
+        [
+          0.006,
+          0.008,
+          0.007,
+          0.004,
+          0.005,
+          0.008,
+          0.004,
+          0.007,
+          0.008,
+          0.01
+        ],
+        [
+          0.006,
+          0.008,
+          0.007,
+          0.004,
+          0.005,
+          0.008,
+          0.004,
+          0.007,
+          0.008,
+          0.01
+        ],
+        [
+          0.006,
+          0.008,
+          0.007,
+          0.004,
+          0.005,
+          0.008,
+          0.004,
+          0.007,
+          0.008,
+          0.01
+        ]
+      ],
+      "description": "FEES — Annual management fee on institutional mandates (0.8%). Lower due to mandate size and bargaining power, but each institutional mandate is 32x the AUM of a retail client.",
+      "deviation": 0.0
+    },
+    {
+      "name": "performance_fee_rate",
+      "value": 0.15,
+      "description": "FEES — Performance fee rate above hurdle (15%). Hurdle = live FEDFUNDS / 12 per month. At 5.33% Fed Funds (current), the monthly hurdle is 0.444%/month — meaningfully higher than the original 4.5% / 12 = 0.375%/month — compressing performance fee revenue in the current high-rate environment.",
+      "deviation": 0.0
+    },
+    {
+      "name": "retail_acquisition_cost",
+      "value": 3000,
+      "description": "CLIENTS — Cost to acquire one retail HNW client ($3k): digital marketing, advisor introductions, KYC/AML onboarding.",
+      "deviation": 0.0
+    },
+    {
+      "name": "institutional_acquisition_cost",
+      "value": 30000,
+      "description": "CLIENTS — Cost to acquire one institutional mandate ($30k): RFP preparation, due diligence, consultant relationships, legal review.",
+      "deviation": 0.0
+    },
+    {
+      "name": "monthly_marketing_budget",
+      "value": [
+        [
+          40000.0,
+          50000.0,
+          30000.0,
+          80000.0,
+          35000.0,
+          80000.0,
+          25000.0,
+          45000.0,
+          60000.0,
+          100000.0
+        ],
+        [
+          40000.0,
+          50000.0,
+          30000.0,
+          80000.0,
+          35000.0,
+          80000.0,
+          25000.0,
+          45000.0,
+          60000.0,
+          100000.0
+        ],
+        [
+          40000.0,
+          50000.0,
+          30000.0,
+          80000.0,
+          35000.0,
+          80000.0,
+          25000.0,
+          45000.0,
+          60000.0,
+          100000.0
+        ],
+        [
+          40000.0,
+          50000.0,
+          30000.0,
+          80000.0,
+          35000.0,
+          80000.0,
+          25000.0,
+          45000.0,
+          60000.0,
+          100000.0
+        ],
+        [
+          40000.0,
+          50000.0,
+          30000.0,
+          80000.0,
+          35000.0,
+          80000.0,
+          25000.0,
+          45000.0,
+          60000.0,
+          100000.0
+        ],
+        [
+          40000.0,
+          50000.0,
+          30000.0,
+          80000.0,
+          35000.0,
+          80000.0,
+          25000.0,
+          45000.0,
+          60000.0,
+          100000.0
+        ],
+        [
+          40000.0,
+          50000.0,
+          30000.0,
+          80000.0,
+          35000.0,
+          80000.0,
+          25000.0,
+          45000.0,
+          60000.0,
+          100000.0
+        ],
+        [
+          40000.0,
+          50000.0,
+          30000.0,
+          80000.0,
+          35000.0,
+          80000.0,
+          25000.0,
+          45000.0,
+          60000.0,
+          100000.0
+        ]
+      ],
+      "description": "OPERATIONS — Monthly client acquisition spend ($60k). 70% retail / 30% institutional. Now scaled by consumer_sentiment_factor from live FRED UMCSENT — the same marketing budget generates fewer clients when consumer confidence is depressed.",
+      "deviation": 0.0
+    },
+    {
+      "name": "monthly_salary_per_analyst",
+      "value": 12000,
+      "description": "TALENT — Fully-loaded monthly cost per analyst/PM/RM ($12k including base, bonus accrual, benefits).",
+      "deviation": 0.0
+    },
+    {
+      "name": "monthly_overhead",
+      "value": 50000,
+      "description": "OPERATIONS — Fixed monthly non-payroll costs ($50k): Bloomberg, risk systems, compliance, office, legal, insurance, regulatory reporting.",
+      "deviation": 0.0
+    },
+    {
+      "name": "base_retail_churn_rate",
+      "value": [
+        [
+          0.005,
+          0.008,
+          0.005,
+          0.002,
+          0.003,
+          0.015,
+          0.008,
+          0.01,
+          0.012,
+          0.025
+        ],
+        [
+          0.005,
+          0.008,
+          0.005,
+          0.002,
+          0.003,
+          0.015,
+          0.008,
+          0.01,
+          0.012,
+          0.025
+        ],
+        [
+          0.005,
+          0.008,
+          0.005,
+          0.002,
+          0.003,
+          0.015,
+          0.008,
+          0.01,
+          0.012,
+          0.025
+        ],
+        [
+          0.005,
+          0.008,
+          0.005,
+          0.002,
+          0.003,
+          0.015,
+          0.008,
+          0.01,
+          0.012,
+          0.025
+        ],
+        [
+          0.005,
+          0.008,
+          0.005,
+          0.002,
+          0.003,
+          0.015,
+          0.008,
+          0.01,
+          0.012,
+          0.025
+        ],
+        [
+          0.005,
+          0.008,
+          0.005,
+          0.002,
+          0.003,
+          0.015,
+          0.008,
+          0.01,
+          0.012,
+          0.025
+        ],
+        [
+          0.005,
+          0.008,
+          0.005,
+          0.002,
+          0.003,
+          0.015,
+          0.008,
+          0.01,
+          0.012,
+          0.025
+        ],
+        [
+          0.005,
+          0.008,
+          0.005,
+          0.002,
+          0.003,
+          0.015,
+          0.008,
+          0.01,
+          0.012,
+          0.025
+        ]
+      ],
+      "description": "CLIENTS — Base monthly retail client attrition (1.5% = ~18% annually). Scales up when satisfaction < 60.",
+      "deviation": 0.0
+    },
+    {
+      "name": "base_institutional_churn_rate",
+      "value": [
+        [
+          0.003,
+          0.003,
+          0.002,
+          0.001,
+          0.002,
+          0.005,
+          0.003,
+          0.004,
+          0.004,
+          0.008
+        ],
+        [
+          0.003,
+          0.003,
+          0.002,
+          0.001,
+          0.002,
+          0.005,
+          0.003,
+          0.004,
+          0.004,
+          0.008
+        ],
+        [
+          0.003,
+          0.003,
+          0.002,
+          0.001,
+          0.002,
+          0.005,
+          0.003,
+          0.004,
+          0.004,
+          0.008
+        ],
+        [
+          0.003,
+          0.003,
+          0.002,
+          0.001,
+          0.002,
+          0.005,
+          0.003,
+          0.004,
+          0.004,
+          0.008
+        ],
+        [
+          0.003,
+          0.003,
+          0.002,
+          0.001,
+          0.002,
+          0.005,
+          0.003,
+          0.004,
+          0.004,
+          0.008
+        ],
+        [
+          0.003,
+          0.003,
+          0.002,
+          0.001,
+          0.002,
+          0.005,
+          0.003,
+          0.004,
+          0.004,
+          0.008
+        ],
+        [
+          0.003,
+          0.003,
+          0.002,
+          0.001,
+          0.002,
+          0.005,
+          0.003,
+          0.004,
+          0.004,
+          0.008
+        ],
+        [
+          0.003,
+          0.003,
+          0.002,
+          0.001,
+          0.002,
+          0.005,
+          0.003,
+          0.004,
+          0.004,
+          0.008
+        ]
+      ],
+      "description": "CLIENTS — Base monthly institutional mandate termination rate (0.5% = ~6% annually). Scales up sharply when satisfaction < 70.",
+      "deviation": 0.0
+    },
+    {
+      "name": "average_retail_client_aum",
+      "value": [
+        [
+          0.0,
+          500000.0,
+          2000000.0,
+          0.0,
+          0.0,
+          500000.0,
+          0.0,
+          200000.0,
+          1000000.0,
+          150000.0
+        ],
+        [
+          0.0,
+          500000.0,
+          2000000.0,
+          0.0,
+          0.0,
+          500000.0,
+          0.0,
+          200000.0,
+          1000000.0,
+          150000.0
+        ],
+        [
+          0.0,
+          500000.0,
+          2000000.0,
+          0.0,
+          0.0,
+          500000.0,
+          0.0,
+          200000.0,
+          1000000.0,
+          150000.0
+        ],
+        [
+          0.0,
+          500000.0,
+          2000000.0,
+          0.0,
+          0.0,
+          500000.0,
+          0.0,
+          200000.0,
+          1000000.0,
+          150000.0
+        ],
+        [
+          0.0,
+          500000.0,
+          2000000.0,
+          0.0,
+          0.0,
+          500000.0,
+          0.0,
+          200000.0,
+          1000000.0,
+          150000.0
+        ],
+        [
+          0.0,
+          500000.0,
+          2000000.0,
+          0.0,
+          0.0,
+          500000.0,
+          0.0,
+          200000.0,
+          1000000.0,
+          150000.0
+        ],
+        [
+          0.0,
+          500000.0,
+          2000000.0,
+          0.0,
+          0.0,
+          500000.0,
+          0.0,
+          200000.0,
+          1000000.0,
+          150000.0
+        ],
+        [
+          0.0,
+          500000.0,
+          2000000.0,
+          0.0,
+          0.0,
+          500000.0,
+          0.0,
+          200000.0,
+          1000000.0,
+          150000.0
+        ]
+      ],
+      "description": "CLIENTS — Average AUM per retail HNW client ($250k).",
+      "deviation": 0.0
+    },
+    {
+      "name": "average_institutional_client_aum",
+      "value": [
+        [
+          15000000.0,
+          20000000.0,
+          25000000.0,
+          50000000.0,
+          12000000.0,
+          8000000.0,
+          20000000.0,
+          10000000.0,
+          12000000.0,
+          3000000.0
+        ],
+        [
+          15000000.0,
+          20000000.0,
+          25000000.0,
+          50000000.0,
+          12000000.0,
+          8000000.0,
+          20000000.0,
+          10000000.0,
+          12000000.0,
+          3000000.0
+        ],
+        [
+          15000000.0,
+          20000000.0,
+          25000000.0,
+          50000000.0,
+          12000000.0,
+          8000000.0,
+          20000000.0,
+          10000000.0,
+          12000000.0,
+          3000000.0
+        ],
+        [
+          15000000.0,
+          20000000.0,
+          25000000.0,
+          50000000.0,
+          12000000.0,
+          8000000.0,
+          20000000.0,
+          10000000.0,
+          12000000.0,
+          3000000.0
+        ],
+        [
+          15000000.0,
+          20000000.0,
+          25000000.0,
+          50000000.0,
+          12000000.0,
+          8000000.0,
+          20000000.0,
+          10000000.0,
+          12000000.0,
+          3000000.0
+        ],
+        [
+          15000000.0,
+          20000000.0,
+          25000000.0,
+          50000000.0,
+          12000000.0,
+          8000000.0,
+          20000000.0,
+          10000000.0,
+          12000000.0,
+          3000000.0
+        ],
+        [
+          15000000.0,
+          20000000.0,
+          25000000.0,
+          50000000.0,
+          12000000.0,
+          8000000.0,
+          20000000.0,
+          10000000.0,
+          12000000.0,
+          3000000.0
+        ],
+        [
+          15000000.0,
+          20000000.0,
+          25000000.0,
+          50000000.0,
+          12000000.0,
+          8000000.0,
+          20000000.0,
+          10000000.0,
+          12000000.0,
+          3000000.0
+        ]
+      ],
+      "description": "CLIENTS — Average AUM per institutional mandate ($8M). One departure = 32 retail clients.",
+      "deviation": 0.0
+    },
+    {
+      "name": "aum_per_analyst",
+      "value": 5000000,
+      "description": "TALENT — AUM managed per analyst/PM ($5M). Drives target_analyst_count = total_aum_aux / aum_per_analyst.",
+      "deviation": 0.0
+    },
+    {
+      "name": "hiring_speed",
+      "value": 0.3,
+      "description": "TALENT — Fraction of headcount gap closed per year (30%). Reflects competitive specialist hiring market for CFA/MBA talent.",
+      "deviation": 0.0
+    },
+    {
+      "name": "base_attrition_rate",
+      "value": 0.02,
+      "description": "TALENT — Monthly analyst attrition at neutral satisfaction (2% = ~24% annually). High due to competitive buy-side market.",
+      "deviation": 0.0
+    },
+    {
+      "name": "satisfaction_decay_rate",
+      "value": 0.02,
+      "description": "CLIENTS — Monthly satisfaction decay from rising expectations (2%). Live inflation (FRED CPI) means real return thresholds automatically rise with actual purchasing power erosion.",
+      "deviation": 0.0
+    },
+    {
+      "name": "equity_gdp_amplifier",
+      "value": 2.0,
+      "description": "BETA — GDP growth amplification factor on equity returns. Now driven by live FRED GDP data rather than static assumption.",
+      "deviation": 0.0
+    },
+    {
+      "name": "equity_employment_beta",
+      "value": 0.05,
+      "description": "BETA — Employment rate contribution to equity returns. Now driven by live FRED UNRATE data.",
+      "deviation": 0.0
+    },
+    {
+      "name": "fi_credit_haircut",
+      "value": 0.3,
+      "description": "BETA — Fraction of HY credit spread deducted from fixed income yield. Now driven by live FRED BAMLH0A0HYM2.",
+      "deviation": 0.0
+    },
+    {
+      "name": "alt_equity_beta",
+      "value": 0.7,
+      "description": "BETA — Alternatives equity market factor loading.",
+      "deviation": 0.0
+    },
+    {
+      "name": "alt_credit_alpha",
+      "value": 0.5,
+      "description": "BETA — Alternatives credit cycle alpha capture factor. Distressed and credit strategies extract value from HY spread widening.",
+      "deviation": 0.0
+    },
+    {
+      "name": "alt_fx_drag",
+      "value": 0.1,
+      "description": "BETA — FX volatility drag on alternatives. Now driven by live FRED VIXCLS as currency vol proxy.",
+      "deviation": 0.0
+    },
+    {
+      "name": "real_inflation_beta",
+      "value": 0.8,
+      "description": "BETA — Fraction of live CPI inflation (FRED) flowing through as real asset tailwind via rent indexation and commodity pricing.",
+      "deviation": 0.0
+    },
+    {
+      "name": "real_gdp_beta",
+      "value": 0.5,
+      "description": "BETA — GDP growth contribution to real asset return. Now driven by live FRED GDP data.",
+      "deviation": 0.0
+    },
+    {
+      "name": "real_rate_drag",
+      "value": 0.3,
+      "description": "BETA — Interest rate discount drag on real asset valuations. Rising rates (FEDFUNDS live) compress cap rate multiples.",
+      "deviation": 0.0
+    },
+    {
+      "name": "benchmark_equity_weight",
+      "value": 0.6,
+      "description": "BENCHMARK — Passive 60/40 benchmark equity allocation weight.",
+      "deviation": 0.0
+    },
+    {
+      "name": "benchmark_fi_weight",
+      "value": 0.3,
+      "description": "BENCHMARK — Passive 60/40 benchmark fixed income weight.",
+      "deviation": 0.0
+    },
+    {
+      "name": "equity_credit_sensitivity",
+      "value": 0.1,
+      "description": "RISK — Annual equity drawdown per unit of live HY credit spread (BAMLH0A0HYM2).",
+      "deviation": 0.0
+    },
+    {
+      "name": "fi_credit_sensitivity",
+      "value": 0.15,
+      "description": "RISK — Annual fixed income drawdown per unit of live HY credit spread. Higher than equity (0.10) as corporate bonds take the first hit from spread widening.",
+      "deviation": 0.0
+    },
+    {
+      "name": "alt_fx_sensitivity",
+      "value": 0.05,
+      "description": "RISK — Annual alternatives drawdown per unit of fx_volatility (derived from live VIX).",
+      "deviation": 0.0
+    },
+    {
+      "name": "real_inflation_erosion_factor",
+      "value": 0.2,
+      "description": "RISK — Residual unhedged inflation erosion for real assets (20%). The 80% hedge is captured in real_assets_monthly_return via live CPI.",
+      "deviation": 0.0
+    },
+    {
+      "name": "real_credit_sensitivity",
+      "value": 0.05,
+      "description": "RISK — Annual real asset drawdown per unit of live HY credit spread. Lowest across all strategies — real assets are most resilient to credit cycles.",
+      "deviation": 0.0
+    },
+    {
+      "name": "employee_base_satisfaction",
+      "value": 50,
+      "description": "TALENT — Neutral baseline employee satisfaction level.",
+      "deviation": 0.0
+    },
+    {
+      "name": "employee_cash_sensitivity",
+      "value": 5,
+      "description": "TALENT — Satisfaction points per $1M of agency cash.",
+      "deviation": 0.0
+    },
+    {
+      "name": "cash_scale_million",
+      "value": 1000000,
+      "description": "UTIL — Scale divisor to convert agency_cash to millions.",
+      "deviation": 0.0
+    },
+    {
+      "name": "employee_performance_sensitivity",
+      "value": 500,
+      "description": "TALENT — Employee satisfaction gain per unit of real monthly portfolio return. Real return now computed from live CPI.",
+      "deviation": 0.0
+    },
+    {
+      "name": "track_record_scale",
+      "value": 0.1,
+      "description": "FIRM — Dampening factor applied to annualised alpha signal for brand building.",
+      "deviation": 0.0
+    },
+    {
+      "name": "retail_satisfaction_threshold",
+      "value": [
+        [
+          60.0,
+          65.0,
+          70.0,
+          55.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          65.0,
+          55.0
+        ],
+        [
+          60.0,
+          65.0,
+          70.0,
+          55.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          65.0,
+          55.0
+        ],
+        [
+          60.0,
+          65.0,
+          70.0,
+          55.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          65.0,
+          55.0
+        ],
+        [
+          60.0,
+          65.0,
+          70.0,
+          55.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          65.0,
+          55.0
+        ],
+        [
+          60.0,
+          65.0,
+          70.0,
+          55.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          65.0,
+          55.0
+        ],
+        [
+          60.0,
+          65.0,
+          70.0,
+          55.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          65.0,
+          55.0
+        ],
+        [
+          60.0,
+          65.0,
+          70.0,
+          55.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          65.0,
+          55.0
+        ],
+        [
+          60.0,
+          65.0,
+          70.0,
+          55.0,
+          60.0,
+          60.0,
+          60.0,
+          60.0,
+          65.0,
+          55.0
+        ]
+      ],
+      "description": "CLIENTS — Satisfaction level where retail churn equals base rate. Below this, churn accelerates non-linearly.",
+      "deviation": 0.0
+    },
+    {
+      "name": "retail_churn_sensitivity",
+      "value": 0.02,
+      "description": "CLIENTS — Additional churn multiplier per satisfaction point below threshold.",
+      "deviation": 0.0
+    },
+    {
+      "name": "institutional_satisfaction_threshold",
+      "value": [
+        [
+          75.0,
+          70.0,
+          75.0,
+          65.0,
+          75.0,
+          70.0,
+          70.0,
+          70.0,
+          70.0,
+          65.0
+        ],
+        [
+          75.0,
+          70.0,
+          75.0,
+          65.0,
+          75.0,
+          70.0,
+          70.0,
+          70.0,
+          70.0,
+          65.0
+        ],
+        [
+          75.0,
+          70.0,
+          75.0,
+          65.0,
+          75.0,
+          70.0,
+          70.0,
+          70.0,
+          70.0,
+          65.0
+        ],
+        [
+          75.0,
+          70.0,
+          75.0,
+          65.0,
+          75.0,
+          70.0,
+          70.0,
+          70.0,
+          70.0,
+          65.0
+        ],
+        [
+          75.0,
+          70.0,
+          75.0,
+          65.0,
+          75.0,
+          70.0,
+          70.0,
+          70.0,
+          70.0,
+          65.0
+        ],
+        [
+          75.0,
+          70.0,
+          75.0,
+          65.0,
+          75.0,
+          70.0,
+          70.0,
+          70.0,
+          70.0,
+          65.0
+        ],
+        [
+          75.0,
+          70.0,
+          75.0,
+          65.0,
+          75.0,
+          70.0,
+          70.0,
+          70.0,
+          70.0,
+          65.0
+        ],
+        [
+          75.0,
+          70.0,
+          75.0,
+          65.0,
+          75.0,
+          70.0,
+          70.0,
+          70.0,
+          70.0,
+          65.0
+        ]
+      ],
+      "description": "CLIENTS — Higher satisfaction threshold for institutional clients (formal performance review triggers).",
+      "deviation": 0.0
+    },
+    {
+      "name": "institutional_churn_sensitivity",
+      "value": 0.015,
+      "description": "CLIENTS — Additional institutional churn multiplier per satisfaction point below threshold.",
+      "deviation": 0.0
+    },
+    {
+      "name": "satisfaction_real_return_weight",
+      "value": 200,
+      "description": "CLIENTS — Satisfaction points per unit of real monthly return (portfolio_return - live CPI/12).",
+      "deviation": 0.0
+    },
+    {
+      "name": "satisfaction_alpha_weight",
+      "value": 100,
+      "description": "CLIENTS — Satisfaction points per unit of monthly alpha vs live benchmark.",
+      "deviation": 0.0
+    },
+    {
+      "name": "analyst_satisfaction_threshold",
+      "value": 60,
+      "description": "TALENT — Employee satisfaction level where attrition equals base rate.",
+      "deviation": 0.0
+    },
+    {
+      "name": "analyst_attrition_sensitivity",
+      "value": 0.01,
+      "description": "TALENT — Attrition multiplier per satisfaction point below threshold.",
+      "deviation": 0.0
+    },
+    {
+      "name": "brand_satisfaction_threshold",
+      "value": 70,
+      "description": "FIRM — Satisfaction level above which brand actively builds; below it erodes.",
+      "deviation": 0.0
+    },
+    {
+      "name": "brand_satisfaction_coefficient",
+      "value": 0.05,
+      "description": "FIRM — Brand points per satisfaction point above/below threshold per month.",
+      "deviation": 0.0
+    },
+    {
+      "name": "brand_track_record_coefficient",
+      "value": 0.02,
+      "description": "FIRM — Brand points per unit of performance_track_record (live alpha vs benchmark).",
+      "deviation": 0.0
+    },
+    {
+      "name": "brand_decay_rate",
+      "value": 0.005,
+      "description": "FIRM — Monthly passive brand decay from competitive noise.",
+      "deviation": 0.0
+    },
+    {
+      "name": "satisfaction_ceiling",
+      "value": 95,
+      "description": "CLIENTS — Soft ceiling for client satisfaction preventing runaway goldilocks compounding.",
+      "deviation": 0.0
+    },
+    {
+      "name": "brand_ceiling",
+      "value": 95,
+      "description": "FIRM — Soft ceiling for brand equity.",
+      "deviation": 0.0
+    },
+    {
+      "name": "ceiling_reversion_rate",
+      "value": 0.5,
+      "description": "UTIL — Reversion rate for satisfaction and brand soft ceilings.",
+      "deviation": 0.0
+    },
+    {
+      "name": "satisfaction_floor_level",
+      "value": 20,
+      "description": "CLIENTS — Soft floor for satisfaction — structural anchor from regulatory lock-ups and anchor clients.",
+      "deviation": 0.0
+    },
+    {
+      "name": "satisfaction_floor_rate",
+      "value": 0.1,
+      "description": "CLIENTS — Monthly restoring force strength at the satisfaction soft floor.",
+      "deviation": 0.0
+    },
+    {
+      "name": "satisfaction_decay_stress_factor",
+      "value": 0.5,
+      "description": "CLIENTS — Additional satisfaction decay multiplier per unit of negative real monthly return. Captures behavioural asymmetry: losses destroy trust faster than gains build it.",
+      "deviation": 0.0
+    },
+    {
+      "name": "hiring_cost_months",
+      "value": 3,
+      "description": "TALENT — One-time hiring cost per analyst in months of fully-loaded salary (recruiter fees + onboarding + ramp).",
+      "deviation": 0.0
+    },
+    {
+      "name": "brand_underperformance_factor",
+      "value": 50,
+      "description": "FIRM — Additional brand erosion per unit of live benchmark underperformance. Institutional consultants flag live underperformance vs the live 60/40 benchmark.",
+      "deviation": 0.0
+    },
+    {
+      "name": "brand_churn_sensitivity",
+      "value": 0.02,
+      "description": "FIRM — Monthly brand erosion per churning retail client (negative word-of-mouth).",
+      "deviation": 0.0
+    },
+    {
+      "name": "satisfaction_gain_max",
+      "value": 2.0,
+      "description": "CLIENTS — Monthly cap on satisfaction gain (2.0 pts/month) preventing goldilocks scenarios from hitting ceiling too quickly.",
+      "deviation": 0.0
+    },
+    {
+      "name": "service_quality_sensitivity",
+      "value": 0.08,
+      "description": "TALENT — Monthly client satisfaction penalty per unit of understaffing ratio. Closes the loop: macro shock → AUM loss → headcount lag → understaffing → satisfaction drag → churn.",
+      "deviation": 0.0
+    },
+    {
+      "name": "total_aum_aux",
+      "value": 0,
+      "description": "PORTFOLIO — Total AUM across all four strategy sub-portfolios ($). Computed sum used as denominator for portfolio_return and base for fee revenue.",
+      "operation": "equities_aum + fixed_income_aum + alternatives_aum + real_assets_aum"
+    },
+    {
+      "name": "equity_monthly_return",
+      "value": 0,
+      "description": "PORTFOLIO — Monthly equity return. 8-factor model: structural ERP + live GDP (FRED) + live employment (FRED UNRATE) - live CPI (FRED) + yield curve carry (FRED T10Y2Y) - recession risk penalty - financial stress drag + global PMI momentum. Enriched with 5 live data layers vs original 4-factor model.",
+      "operation": "(equity_risk_premium + gdp_growth_rate * equity_gdp_amplifier + employment_rate * equity_employment_beta - inflation_rate + yield_curve_slope * yield_curve_equity_beta - recession_risk * recession_equity_penalty + global_growth_signal * global_equity_sensitivity - financial_stress_index * financial_stress_drag) / 12"
+    },
+    {
+      "name": "fixed_income_monthly_return",
+      "value": 0,
+      "description": "PORTFOLIO — Monthly fixed income return. Real yield formula: live FEDFUNDS - live HY spread haircut - live CPI + yield curve carry benefit. When live CPI > live FEDFUNDS, real yield turns negative — the stagflation bond trap detected automatically from live FRED data.",
+      "operation": "(interest_rate - credit_spread * fi_credit_haircut - inflation_rate + yield_curve_slope * fi_carry_benefit) / 12"
+    },
+    {
+      "name": "alternatives_monthly_return",
+      "value": 0,
+      "description": "PORTFOLIO — Monthly alternatives return. Extended 5-factor model: equity beta + HY credit alpha - VIX drag + commodity inflation contribution (Alpha Vantage oil/wheat/gas) + M2 liquidity beta (FRED M2SL). The commodity and liquidity factors are the key additions — giving the alternatives sleeve live CTA and macro fund dynamics.",
+      "operation": "(equity_risk_premium * alt_equity_beta + credit_spread * alt_credit_alpha - fx_volatility * alt_fx_drag + commodity_inflation_pressure * alt_commodity_beta + m2_growth_rate * alt_liquidity_beta) / 12"
+    },
+    {
+      "name": "real_assets_monthly_return",
+      "value": 0,
+      "description": "PORTFOLIO — Monthly real assets return. Extended 6-factor model: cap rate income + live CPI inflation hedge (FRED) + live GDP (FRED) - rate discount (FEDFUNDS) + live oil price contribution (Alpha Vantage WTI) + supply chain disruption premium (FRED GSCPI + copper). In commodity supercycles, the last two factors make this the highest-returning strategy.",
+      "operation": "(real_estate_cap_rate + inflation_rate * real_inflation_beta + gdp_growth_rate * real_gdp_beta - interest_rate * real_rate_drag + (oil_normalized - 1) * real_oil_sensitivity + supply_chain_disruption * real_supply_chain_beta) / 12"
+    },
+    {
+      "name": "portfolio_return",
+      "value": 0,
+      "description": "PORTFOLIO — AUM-weighted blended monthly portfolio return across all four live-data-connected strategies. The central observable that clients judge the firm on.",
+      "operation": "(equities_aum * equity_monthly_return + fixed_income_aum * fixed_income_monthly_return + alternatives_aum * alternatives_monthly_return + real_assets_aum * real_assets_monthly_return) / (total_aum_aux + 0.01)"
+    },
+    {
+      "name": "benchmark_return",
+      "value": 0,
+      "description": "PORTFOLIO — Passive 60/40 benchmark monthly return. Uses live equity_risk_premium and live FEDFUNDS (interest_rate) for the fixed income leg — the benchmark itself adjusts with current rates.",
+      "operation": "(equity_risk_premium * benchmark_equity_weight + interest_rate * benchmark_fi_weight) / 12"
+    },
+    {
+      "name": "real_portfolio_return",
+      "value": 0,
+      "description": "PORTFOLIO — Real (CPI-adjusted) monthly portfolio return. Uses live FRED CPI. When real_portfolio_return turns negative, client satisfaction collapses and churn accelerates — the model detects this automatically when live inflation exceeds portfolio returns.",
+      "operation": "portfolio_return - inflation_rate / 12"
+    },
+    {
+      "name": "hurdle_rate",
+      "value": 0,
+      "description": "FEES — Monthly performance fee hurdle = live FEDFUNDS / 12. At current 5.33%: hurdle = 0.444%/month — meaning the firm must outperform 0.444%/month before performance fees apply. The live data connection means the hurdle automatically rises when the Fed hikes, compressing performance fee revenue.",
+      "operation": "interest_rate / 12"
+    },
+    {
+      "name": "blended_fee_rate",
+      "value": 0,
+      "description": "FEES — Client-count-weighted average annual fee rate. Compresses as institutional share grows (0.8% vs 1.5% retail).",
+      "operation": "(retail_clients * retail_management_fee_rate + institutional_clients * institutional_management_fee_rate) / (retail_clients + institutional_clients + 0.01)"
+    },
+    {
+      "name": "target_analyst_count",
+      "value": 0,
+      "description": "TALENT — Required headcount = total_aum_aux / aum_per_analyst.",
+      "operation": "total_aum_aux / aum_per_analyst"
+    },
+    {
+      "name": "employee_satisfaction",
+      "value": 0,
+      "description": "TALENT — Analyst and PM morale proxy. Driven by firm financial health (cash) and real portfolio performance (live CPI-adjusted). In a high-inflation environment, analysts at a firm generating negative real returns feel professionally compromised — morale falls even if nominal returns look acceptable.",
+      "operation": "employee_base_satisfaction + (agency_cash / cash_scale_million) * employee_cash_sensitivity + real_portfolio_return * employee_performance_sensitivity"
+    },
+    {
+      "name": "cash_runway_months",
+      "value": 0,
+      "description": "FIRM — Months of operating reserves at current burn rate. The survival metric: below 6 months, analyst attrition accelerates as the firm signals financial stress.",
+      "operation": "agency_cash / (analyst_headcount * monthly_salary_per_analyst + monthly_overhead + 0.01)"
+    },
+    {
+      "name": "performance_track_record",
+      "value": 0,
+      "description": "FIRM — Annualised alpha vs live 60/40 benchmark × 0.1 dampening. Feeds brand building. Live benchmark (using live FEDFUNDS and equity_risk_premium) means the alpha signal automatically deflates when the passive benchmark improves with rising rates.",
+      "operation": "(portfolio_return - benchmark_return) * 12 * track_record_scale"
+    },
+    {
+      "name": "retail_aum_inflow",
+      "value": 0,
+      "description": "PORTFOLIO — Monthly AUM from newly acquired retail clients. Now includes live consumer sentiment factor (FRED UMCSENT/80) — same marketing spend acquires fewer clients when confidence is depressed.",
+      "operation": "monthly_marketing_budget * 0.7 / retail_acquisition_cost * brand_equity / 100 * average_retail_client_aum * consumer_sentiment_factor"
+    },
+    {
+      "name": "institutional_aum_inflow",
+      "value": 0,
+      "description": "PORTFOLIO — Monthly AUM from new institutional mandates. Brand-gated: below brand=50, institutional pipeline effectively shuts regardless of marketing spend.",
+      "operation": "monthly_marketing_budget * 0.3 / institutional_acquisition_cost * brand_equity / 100 * average_institutional_client_aum"
+    },
+    {
+      "name": "retail_aum_outflow",
+      "value": 0,
+      "description": "PORTFOLIO — Monthly AUM lost from churning retail clients. Satisfaction-adjusted churn rate × average retail AUM.",
+      "operation": "retail_clients * base_retail_churn_rate * (1 + (retail_satisfaction_threshold - client_satisfaction) * retail_churn_sensitivity) * average_retail_client_aum"
+    },
+    {
+      "name": "institutional_aum_outflow",
+      "value": 0,
+      "description": "PORTFOLIO — Monthly AUM lost from churning institutional clients. Each departure removes $8M — 32× the retail impact.",
+      "operation": "institutional_clients * base_institutional_churn_rate * (1 + (institutional_satisfaction_threshold - client_satisfaction) * institutional_churn_sensitivity) * average_institutional_client_aum"
+    },
+    {
+      "name": "client_net_aum_flow",
+      "value": 0,
+      "description": "PORTFOLIO — Net monthly AUM change from client flows: inflows (live-sentiment-adjusted acquisition) minus satisfaction-adjusted churn outflows.",
+      "operation": "retail_aum_inflow + institutional_aum_inflow - retail_aum_outflow - institutional_aum_outflow"
+    },
+    {
+      "name": "understaffing_ratio",
+      "value": 0,
+      "description": "TALENT — Fractional analyst understaffing vs AUM-driven target. Zero when fully staffed. Key causal bridge: macro shock → AUM fall → target headcount drops but actual lags → service quality degrades → satisfaction falls → churn → more AUM loss.",
+      "operation": "(target_analyst_count - analyst_headcount > 0) * (target_analyst_count - analyst_headcount) / (target_analyst_count + 0.01)"
+    },
+    {
+      "name": "satisfaction_gain_raw",
+      "value": 0,
+      "description": "CLIENTS — Uncapped monthly satisfaction gain from live real returns and live alpha. When live CPI erodes real returns, satisfaction_gain_raw can turn negative — correctly triggering satisfaction decay from the live macro environment.",
+      "operation": "(portfolio_return - inflation_rate / 12) * satisfaction_real_return_weight + (portfolio_return - benchmark_return) * satisfaction_alpha_weight"
+    },
+    {
+      "name": "equity_gross_return",
+      "description": "FLOW — Monthly return credited to equities_aum. Uses the live 8-factor equity_monthly_return.",
+      "operation": "equities_aum * equity_monthly_return"
+    },
+    {
+      "name": "equity_inflation_erosion",
+      "description": "FLOW — Monthly purchasing-power erosion of equity AUM from live CPI.",
+      "operation": "-(equities_aum * inflation_rate / 12)"
+    },
+    {
+      "name": "equity_drawdown_risk",
+      "description": "FLOW — Credit-spread-driven equity drawdown. Live HY spread from BAMLH0A0HYM2.",
+      "operation": "-(equities_aum * credit_spread * equity_credit_sensitivity / 12)"
+    },
+    {
+      "name": "equity_rebalancing",
+      "description": "FLOW — Mean-reverting capital flow keeping equities near 50% target allocation.",
+      "operation": "(total_aum_aux * target_equity_allocation - equities_aum) * rebalancing_speed / 12"
+    },
+    {
+      "name": "equity_client_flows",
+      "description": "FLOW — Client deposits/withdrawals allocated to equities proportional to current equity weight.",
+      "operation": "client_net_aum_flow * equities_aum / (total_aum_aux + 0.01)"
+    },
+    {
+      "name": "fixed_income_gross_return",
+      "description": "FLOW — Monthly return credited to fixed_income_aum. Uses live FEDFUNDS, HY spread, and CPI. Turns negative automatically in stagflation detected from live data.",
+      "operation": "fixed_income_aum * fixed_income_monthly_return"
+    },
+    {
+      "name": "fixed_income_inflation_erosion",
+      "description": "FLOW — Inflation erosion of fixed income AUM from live CPI. Fixed income has no structural inflation hedge — the double impact of negative real yield + inflation erosion is the stagflation bond trap.",
+      "operation": "-(fixed_income_aum * inflation_rate / 12)"
+    },
+    {
+      "name": "fixed_income_drawdown_risk",
+      "description": "FLOW — Credit-spread-driven drawdown in fixed income. Live HY spread from BAMLH0A0HYM2.",
+      "operation": "-(fixed_income_aum * credit_spread * fi_credit_sensitivity / 12)"
+    },
+    {
+      "name": "fixed_income_rebalancing",
+      "description": "FLOW — Mean-reverting rebalancing for fixed income toward 30% target.",
+      "operation": "(total_aum_aux * target_fixed_income_allocation - fixed_income_aum) * rebalancing_speed / 12"
+    },
+    {
+      "name": "fixed_income_client_flows",
+      "description": "FLOW — Client flows allocated to fixed income proportional to current FI weight.",
+      "operation": "client_net_aum_flow * fixed_income_aum / (total_aum_aux + 0.01)"
+    },
+    {
+      "name": "alternatives_gross_return",
+      "description": "FLOW — Monthly return credited to alternatives_aum. Includes live commodity and liquidity factors from Alpha Vantage and FRED M2SL.",
+      "operation": "alternatives_aum * alternatives_monthly_return"
+    },
+    {
+      "name": "alternatives_inflation_erosion",
+      "description": "FLOW — Inflation erosion of alternatives AUM from live CPI.",
+      "operation": "-(alternatives_aum * inflation_rate / 12)"
+    },
+    {
+      "name": "alternatives_drawdown_risk",
+      "description": "FLOW — VIX-driven drawdown for alternatives. Live VIX from FRED VIXCLS.",
+      "operation": "-(alternatives_aum * fx_volatility * alt_fx_sensitivity / 12)"
+    },
+    {
+      "name": "alternatives_rebalancing",
+      "description": "FLOW — Mean-reverting rebalancing for alternatives toward 12% target.",
+      "operation": "(total_aum_aux * target_alternatives_allocation - alternatives_aum) * rebalancing_speed / 12"
+    },
+    {
+      "name": "alternatives_client_flows",
+      "description": "FLOW — Client flows allocated to alternatives proportional to current weight.",
+      "operation": "client_net_aum_flow * alternatives_aum / (total_aum_aux + 0.01)"
+    },
+    {
+      "name": "real_assets_gross_return",
+      "description": "FLOW — Monthly return credited to real_assets_aum. Includes live oil price (Alpha Vantage WTI) and supply chain pressure (FRED GSCPI + copper). The inflation-and-commodity hedge engine of the portfolio.",
+      "operation": "real_assets_aum * real_assets_monthly_return"
+    },
+    {
+      "name": "real_assets_inflation_partial_erosion",
+      "description": "FLOW — Partial inflation erosion (20%) of real assets from live CPI. The 80% hedge is captured in real_assets_monthly_return.",
+      "operation": "-(real_assets_aum * inflation_rate * real_inflation_erosion_factor / 12)"
+    },
+    {
+      "name": "real_assets_drawdown_risk",
+      "description": "FLOW — Credit-spread-driven drawdown for real assets. Live HY spread from BAMLH0A0HYM2.",
+      "operation": "-(real_assets_aum * credit_spread * real_credit_sensitivity / 12)"
+    },
+    {
+      "name": "real_assets_rebalancing",
+      "description": "FLOW — Mean-reverting rebalancing for real assets toward 8% target. In commodity supercycles, real_assets_aum grows above target — this flow redistributes commodity-driven gains to lagging strategies.",
+      "operation": "(total_aum_aux * target_real_assets_allocation - real_assets_aum) * rebalancing_speed / 12"
+    },
+    {
+      "name": "real_assets_client_flows",
+      "description": "FLOW — Client flows allocated to real assets proportional to current weight.",
+      "operation": "client_net_aum_flow * real_assets_aum / (total_aum_aux + 0.01)"
+    },
+    {
+      "name": "retail_acquisition",
+      "description": "FLOW — New HNW retail clients per month. Now multiplied by live consumer_sentiment_factor (FRED UMCSENT / 80) — same marketing budget acquires fewer clients in low-confidence environments. The brand flywheel still applies: brand_equity / 100 multiplier.",
+      "operation": "monthly_marketing_budget * 0.7 / retail_acquisition_cost * brand_equity / 100 * consumer_sentiment_factor"
+    },
+    {
+      "name": "retail_churn",
+      "description": "FLOW — Retail clients leaving per month. Non-linear satisfaction multiplier: at satisfaction=75 (current), churn is below base rate. Below 60, churn accelerates.",
+      "operation": "-(retail_clients * base_retail_churn_rate * (1 + (retail_satisfaction_threshold - client_satisfaction) * retail_churn_sensitivity))"
+    },
+    {
+      "name": "institutional_acquisition",
+      "description": "FLOW — New institutional mandates won per month. Brand-gated: strong brand amplifies institutional pipeline efficiency.",
+      "operation": "monthly_marketing_budget * 0.3 / institutional_acquisition_cost * brand_equity / 100"
+    },
+    {
+      "name": "institutional_churn",
+      "description": "FLOW — Institutional mandate terminations. Higher satisfaction threshold (70 vs 60) and each departure removes $8M — 32× retail impact.",
+      "operation": "-(institutional_clients * base_institutional_churn_rate * (1 + (institutional_satisfaction_threshold - client_satisfaction) * institutional_churn_sensitivity))"
+    },
+    {
+      "name": "management_fee_revenue",
+      "description": "FLOW — Monthly management fee revenue credited to agency_cash. AUM × live blended_fee_rate / 12. As the institutional share grows, blended rate compresses — structural margin pressure as the firm scales.",
+      "operation": "total_aum_aux * blended_fee_rate / 12"
+    },
+    {
+      "name": "performance_fee_revenue",
+      "description": "FLOW — Monthly performance fee. Gated by: (1) live portfolio_return > live hurdle_rate (FEDFUNDS/12); (2) total_aum_aux >= high_water_mark_aum. In the current high-rate environment (5.33% FEDFUNDS), the hurdle is 0.444%/month — significantly harder to earn than the original 4.5%/12 = 0.375% hurdle.",
+      "operation": "total_aum_aux * performance_fee_rate * ((portfolio_return - hurdle_rate) > 0) * (portfolio_return - hurdle_rate) * (total_aum_aux - high_water_mark_aum >= 0)"
+    },
+    {
+      "name": "payroll_expense",
+      "description": "FLOW — Monthly analyst payroll debited from agency_cash. Scales with AUM growth via target_analyst_count.",
+      "operation": "-(analyst_headcount * monthly_salary_per_analyst)"
+    },
+    {
+      "name": "marketing_expense",
+      "description": "FLOW — Fixed monthly marketing spend. Cutting this reduces acquisition rates (adjusted by live sentiment factor) — the cash-preservation vs growth dilemma.",
+      "operation": "-(monthly_marketing_budget)"
+    },
+    {
+      "name": "overhead_expense",
+      "description": "FLOW — Fixed monthly non-payroll overhead: Bloomberg, risk systems, compliance, office, regulatory reporting.",
+      "operation": "-(monthly_overhead)"
+    },
+    {
+      "name": "talent_acquisition_cost",
+      "description": "FLOW — One-time hiring and onboarding costs when actively growing headcount.",
+      "operation": "-((target_analyst_count - analyst_headcount > 0) * (target_analyst_count - analyst_headcount) * hiring_speed / 12 * hiring_cost_months * monthly_salary_per_analyst)"
+    },
+    {
+      "name": "analyst_hiring",
+      "description": "FLOW — Gradual adjustment of analyst headcount toward AUM-driven target. Hiring lags target by 1/hiring_speed years.",
+      "operation": "(target_analyst_count - analyst_headcount) * hiring_speed / 12"
+    },
+    {
+      "name": "analyst_attrition",
+      "description": "FLOW — Monthly analyst departures scaled by employee_satisfaction. In high-inflation / poor real-return environments, employee morale falls even before cash stress materializes — the live CPI connection makes this visible.",
+      "operation": "-(analyst_headcount * base_attrition_rate * (1 + (analyst_satisfaction_threshold - employee_satisfaction) * analyst_attrition_sensitivity))"
+    },
+    {
+      "name": "satisfaction_gain",
+      "description": "FLOW — Monthly satisfaction built from live real returns and live alpha, capped at 2.0 pts/month. When live CPI exceeds portfolio returns, satisfaction_gain_raw turns negative — the live data environment automatically triggers this.",
+      "operation": "(satisfaction_gain_raw < satisfaction_gain_max) * satisfaction_gain_raw + (satisfaction_gain_raw >= satisfaction_gain_max) * satisfaction_gain_max"
+    },
+    {
+      "name": "satisfaction_decay",
+      "description": "FLOW — Continuous satisfaction erosion from rising expectations (2%/month × current score).",
+      "operation": "-(client_satisfaction * satisfaction_decay_rate)"
+    },
+    {
+      "name": "satisfaction_stress_decay",
+      "description": "FLOW — Additional satisfaction decay when live real portfolio returns turn negative. Captures prospect theory asymmetry: losses destroy satisfaction faster than gains build it.",
+      "operation": "-(client_satisfaction * (0 - real_portfolio_return > 0) * (0 - real_portfolio_return) * satisfaction_decay_stress_factor)"
+    },
+    {
+      "name": "service_quality_drag",
+      "description": "FLOW — Satisfaction penalty from analyst understaffing. Closes the macro-to-talent-to-client feedback loop: live macro shock → AUM falls → headcount lag → this drag fires → churn → more AUM loss.",
+      "operation": "-(client_satisfaction * understaffing_ratio * service_quality_sensitivity)"
+    },
+    {
+      "name": "satisfaction_ceiling_flow",
+      "description": "FLOW — Soft ceiling preventing satisfaction from exceeding 95.",
+      "operation": "-(client_satisfaction - satisfaction_ceiling > 0) * (client_satisfaction - satisfaction_ceiling) * ceiling_reversion_rate"
+    },
+    {
+      "name": "brand_ceiling_flow",
+      "description": "FLOW — Soft ceiling preventing brand from exceeding 95.",
+      "operation": "-(brand_equity - brand_ceiling > 0) * (brand_equity - brand_ceiling) * ceiling_reversion_rate"
+    },
+    {
+      "name": "satisfaction_floor",
+      "description": "FLOW — Soft floor preventing satisfaction from collapsing below 20 — models structural lock-ups and anchor clients.",
+      "operation": "(satisfaction_floor_level - client_satisfaction > 0) * (satisfaction_floor_level - client_satisfaction) * satisfaction_floor_rate"
+    },
+    {
+      "name": "brand_building",
+      "description": "FLOW — Brand strengthens when satisfaction > 70 and track record is positive vs live benchmark. Both signals now use live macro data.",
+      "operation": "(client_satisfaction - brand_satisfaction_threshold) * brand_satisfaction_coefficient + performance_track_record * brand_track_record_coefficient"
+    },
+    {
+      "name": "hwm_update",
+      "description": "FLOW — Ratchets high_water_mark_aum up when total AUM sets a new all-time peak. Standard AIFMD/ISDA convention.",
+      "operation": "(total_aum_aux - high_water_mark_aum > 0) * (total_aum_aux - high_water_mark_aum)"
+    },
+    {
+      "name": "brand_erosion",
+      "description": "FLOW — Brand erodes from three channels: passive decay + live benchmark underperformance (using live FEDFUNDS and equity_risk_premium) + retail client churn word-of-mouth.",
+      "operation": "-(brand_equity * brand_decay_rate + (benchmark_return - portfolio_return > 0) * (benchmark_return - portfolio_return) * brand_underperformance_factor + retail_clients * base_retail_churn_rate * (1 + (retail_satisfaction_threshold - client_satisfaction) * retail_churn_sensitivity) * brand_churn_sensitivity)"
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "id": "dataco_operations_daily",
+  "name": "DataCo Operations (Daily)",
+  "description": "Daily-granularity version of the DataCo Operations model. All flow rates scaled by F = 12/365 ≈ 0.03288 (fraction of a month per day). Fulfillment rate uses compound formula: 1 − (1−0.90)^F. Oscillator recomputed for a 365-step annual cycle. order_pipeline initial value set to the steady-state pipeline equilibrium (193 = baseline_order_rate / fulfillment_rate), representing total outstanding orders (WIP), not per-day volume. shipping_lag and margin_health are fully reliable at daily scale. Validated against DataCo 2015–2017: shipping_lag NRMSE 12.1%, margin_health NRMSE 12.2% out-of-sample.",
+  "category": "operations",
+  "parameters": [
+    {
+      "name": "order_pipeline",
+      "value": 193,
+      "description": "Total outstanding orders in the processing pipeline. Steady-state equilibrium = baseline_order_rate / fulfillment_rate ≈ 193 orders. Represents WIP across all fulfillment stages, not per-day volume (~14/day). At equilibrium, daily inflow (14) equals daily fulfillment (193 × 0.073 ≈ 14). Central demand stock — all revenue and profit flows originate here.",
+      "deviation": 0.12,
+      "operation": "order_pipeline + (order_inflow + order_fulfillment_outflow)",
+      "constraints": {
+        "min": 0
+      }
+    },
+    {
+      "name": "shipping_lag",
+      "value": 65,
+      "description": "Average shipping lag in days. Operational efficiency proxy (DataCo corrected mean=64.9d). Falls when order volume is high, rises when volume is low. Key leading indicator — predicts demand changes (r=−0.67 at monthly lag-1). Equilibrium = 65 days. Physical quantity — unchanged by time-step scaling.",
+      "deviation": 0.1,
+      "operation": "shipping_lag + (lag_efficiency_pull + lag_mean_reversion + lag_margin_pull)",
+      "constraints": {
+        "min": 1
+      }
+    },
+    {
+      "name": "margin_health",
+      "value": 0.122,
+      "description": "Current average profit ratio per order (0 to 1). Mean-reverting around 0.122. Eroded continuously by discount pressure, recovered by structural mean-reversion. Physical ratio — unchanged by time-step scaling.",
+      "deviation": 0.08,
+      "operation": "margin_health + (margin_erosion + margin_recovery)",
+      "constraints": {
+        "min": 0,
+        "max": 1
+      }
+    },
+    {
+      "name": "sin_component",
+      "value": -0.5,
+      "description": "Sine component of the annual seasonal oscillator. Initializes at −0.5 (phase −π/6, January 1 starting point). With cos_component=√3/2 the oscillator places its trough near day 304 (late October) and its peak near day 122 (early May), consistent with the DataCo seasonal pattern. 365-step cycle — omega = 2π/365.",
+      "deviation": 0.0,
+      "operation": "sin_component + (sin_oscillator_update)",
+      "constraints": {
+        "min": -1.5,
+        "max": 1.5
+      }
+    },
+    {
+      "name": "cos_component",
+      "value": 0.866,
+      "description": "Cosine component of the annual seasonal oscillator. Initializes at √3/2 ≈ 0.866. Paired with sin_component=−0.5 to start on the unit circle at the correct January 1 phase. The oscillator traces a 365-day annual cycle, amplitude-preserving via the osc_damping Euler correction.",
+      "deviation": 0.0,
+      "operation": "cos_component + (cos_oscillator_update)",
+      "constraints": {
+        "min": -1.5,
+        "max": 1.5
+      }
+    },
+    {
+      "name": "discount_stock",
+      "value": 0.112,
+      "description": "Dynamic average item discount rate. Mean-reverts toward discount_equilibrium modulated by margin_health: higher margins allow higher promotional discounts, lower margins trigger discount cuts. Observed DataCo mean=0.103, initial=0.112. Dimensionless ratio.",
+      "deviation": 0.05,
+      "operation": "discount_stock + (discount_adjustment)",
+      "constraints": {
+        "min": 0.0,
+        "max": 0.5
+      }
+    },
+    {
+      "name": "order_value_stock",
+      "value": 215.75,
+      "description": "Dynamic average order value in USD. Mean-reverts toward order_value_equilibrium=205. Captures day-to-day drift in product mix and buyer composition. DataCo observed mean≈$205.",
+      "deviation": 0.08,
+      "operation": "order_value_stock + (order_value_adjustment)",
+      "constraints": {
+        "min": 10.0
+      }
+    },
+    {
+      "name": "order_qty_stock",
+      "value": 2.143,
+      "description": "Dynamic average items per order. Mean-reverts toward 2.143 (DataCo observed mean). Captures slow drift in order composition.",
+      "deviation": 0.1,
+      "operation": "order_qty_stock + (order_qty_adjustment)",
+      "constraints": {
+        "min": 1.0,
+        "max": 10.0
+      }
+    },
+    {
+      "name": "standard_class_stock",
+      "value": 0.583,
+      "description": "Fraction of orders shipped via Standard Class. Mean-reverts toward 0.583 equilibrium; decreases when shipping_lag is high (customers avoid slower service). Balancing loop with shipping_lag.",
+      "deviation": 0.1,
+      "operation": "standard_class_stock + (standard_class_adjustment)",
+      "constraints": {
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    {
+      "name": "consumer_mix_stock",
+      "value": 0.538,
+      "description": "Fraction of orders from Consumer segment. Mean-reverts toward 0.538; increases when discount rates are above equilibrium (price-sensitive consumers respond to promotions).",
+      "deviation": 0.1,
+      "operation": "consumer_mix_stock + (consumer_mix_adjustment)",
+      "constraints": {
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    {
+      "name": "completion_stock",
+      "value": 0.341,
+      "description": "Fraction of orders with COMPLETE status per day. Mean-reverts toward 0.341; decreases when shipping_lag is high (operational congestion reduces completion rate).",
+      "deviation": 0.1,
+      "operation": "completion_stock + (completion_adjustment)",
+      "constraints": {
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    {
+      "name": "avg_order_value",
+      "value": 200,
+      "description": "Average net revenue per order in USD. Calibrated from DataCo: total revenue ÷ total orders ≈ $200. Not rate-dependent — unchanged by time-step scaling."
+    },
+    {
+      "name": "baseline_order_rate",
+      "value": 14.038,
+      "description": "Baseline daily order inflow. Scaled from monthly (427) by F = 12/365 ≈ 0.03288. Represents steady-state daily demand and serves as the efficiency reference in lag_efficiency_pull.",
+      "deviation": 0
+    },
+    {
+      "name": "discount_rate",
+      "value": 0.003386,
+      "description": "Daily discount rate. Scaled from monthly (0.103) by F = 12/365. Near-constant policy lever — represents company-wide promotional intensity per day."
+    },
+    {
+      "name": "discount_margin_sensitivity",
+      "value": 0.35,
+      "description": "Erosion multiplier for discount pressure on margin. Dimensionless — unchanged by time-step scaling."
+    },
+    {
+      "name": "fulfillment_rate",
+      "value": 0.07291,
+      "description": "Fraction of the order pipeline fulfilled each day. Compound-scaled from monthly 90%: 1 − (1−0.90)^(12/365) ≈ 0.0729. At this rate the equilibrium pipeline = baseline_order_rate / fulfillment_rate ≈ 193 orders, turning over in ~13.7 days.",
+      "deviation": 0
+    },
+    {
+      "name": "efficiency_demand_sensitivity",
+      "value": 6.58e-05,
+      "description": "Each extra day of shipping lag above 65 days reduces daily order inflow by 0.00658%. Scaled from monthly (0.002) by F = 12/365. Controls Chain 1 strength (shipping_lag → orders)."
+    },
+    {
+      "name": "demand_efficiency_sensitivity",
+      "value": 0.000263,
+      "description": "Each extra 100 orders in the pipeline above baseline reduces shipping lag by 0.0263 days per day. Scaled from monthly (0.008) by F = 12/365. Captures capacity-utilization efficiency (Chain 2: orders → shipping_lag)."
+    },
+    {
+      "name": "margin_recovery_rate",
+      "value": 0.004932,
+      "description": "Speed of margin mean-reversion per day. Scaled from monthly (0.15) by F = 12/365. Margin recovers toward equilibrium at 0.49% of the remaining gap per day — consistent with DataCo AC1=0.24."
+    },
+    {
+      "name": "lag_mean_reversion_rate",
+      "value": 0.006575,
+      "description": "Speed at which shipping lag reverts toward its 65-day structural baseline per day. Scaled from monthly (0.20) by F = 12/365. Provides restoring force of 0.66% of the deviation per day."
+    },
+    {
+      "name": "margin_lag_sensitivity",
+      "value": 1.6438,
+      "description": "Sensitivity of shipping lag to margin deviation from baseline (days/day per unit of margin). Scaled from monthly (50) by F = 12/365. Chain 5 (r=+0.598) is preserved structurally."
+    },
+    {
+      "name": "osc_amplitude",
+      "value": 0.35,
+      "description": "Amplitude of the seasonal demand cycle. At 0.35 the multiplier swings between 0.65 (trough) and 1.35 (peak). Dimensionless — unchanged by time-step scaling."
+    },
+    {
+      "name": "omega",
+      "value": 0.017214,
+      "description": "Angular frequency of the seasonal oscillator in radians per day. Fixed at 2π/365 ≈ 0.017214 for an exact 365-day annual cycle. Do not modify unless changing the cycle period.",
+      "deviation": 0
+    },
+    {
+      "name": "osc_damping",
+      "value": 0.0001482,
+      "description": "Euler-stabilization damping for the daily harmonic oscillator. Computed as 1 − √(1 − ω²) where ω = 2π/365 ≈ 0.017214, giving 0.0001482. Makes the forward Euler transition matrix have unit eigenvalues, keeping oscillator amplitude exactly constant. Purely a numerical correction.",
+      "deviation": 0
+    },
+    {
+      "name": "discount_equilibrium",
+      "value": 0.103,
+      "description": "Long-run equilibrium average item discount rate. DataCo observed mean across 2015-2017."
+    },
+    {
+      "name": "discount_policy_speed",
+      "value": 0.000658,
+      "description": "Speed of discount rate adjustment toward target per day. Scaled: 0.02 × F.",
+      "deviation": 0
+    },
+    {
+      "name": "discount_elasticity",
+      "value": 1.0,
+      "description": "Sensitivity of discount target to margin deviation from equilibrium (0.122). Dimensionless.",
+      "deviation": 0
+    },
+    {
+      "name": "order_value_equilibrium",
+      "value": 205.0,
+      "description": "Long-run equilibrium average order value in USD. DataCo observed mean across 2015-2017."
+    },
+    {
+      "name": "order_value_reversion_rate",
+      "value": 0.001644,
+      "description": "Speed of order value mean reversion per day. Scaled: 0.05 × F.",
+      "deviation": 0
+    },
+    {
+      "name": "order_qty_equilibrium",
+      "value": 2.143,
+      "description": "Long-run equilibrium average items per order."
+    },
+    {
+      "name": "order_qty_reversion_rate",
+      "value": 0.001644,
+      "description": "Mean reversion speed for order quantity (0.05 × F).",
+      "deviation": 0
+    },
+    {
+      "name": "std_class_equilibrium",
+      "value": 0.583,
+      "description": "Long-run equilibrium Standard Class fraction."
+    },
+    {
+      "name": "std_class_speed",
+      "value": 0.003288,
+      "description": "Adjustment speed for Standard Class rate (0.10 × F).",
+      "deviation": 0
+    },
+    {
+      "name": "std_class_lag_sensitivity",
+      "value": 1.0,
+      "description": "Sensitivity of Standard Class target to shipping lag deviation.",
+      "deviation": 0
+    },
+    {
+      "name": "consumer_equilibrium",
+      "value": 0.538,
+      "description": "Long-run equilibrium Consumer segment fraction."
+    },
+    {
+      "name": "consumer_speed",
+      "value": 0.001644,
+      "description": "Adjustment speed for consumer mix (0.05 × F).",
+      "deviation": 0
+    },
+    {
+      "name": "consumer_discount_sensitivity",
+      "value": 1.0,
+      "description": "Sensitivity of consumer mix target to discount rate deviation.",
+      "deviation": 0
+    },
+    {
+      "name": "completion_equilibrium",
+      "value": 0.341,
+      "description": "Long-run equilibrium order completion fraction."
+    },
+    {
+      "name": "completion_speed",
+      "value": 0.003288,
+      "description": "Adjustment speed for completion rate (0.10 × F).",
+      "deviation": 0
+    },
+    {
+      "name": "completion_lag_sensitivity",
+      "value": 1.0,
+      "description": "Sensitivity of completion rate target to shipping lag deviation.",
+      "deviation": 0
+    },
+    {
+      "name": "seasonal_multiplier",
+      "value": 0,
+      "description": "Active seasonal demand multiplier. Derived from the harmonic oscillator: 1.0 + 0.35×sin_component. Ranges from 0.65 (trough, late October) to 1.35 (peak, early May). Drives order_inflow each day.",
+      "operation": "1.0 + osc_amplitude * sin_component"
+    },
+    {
+      "name": "pipeline_equilibrium",
+      "value": 0,
+      "description": "Steady-state WIP level: the order_pipeline value at which daily inflow equals daily fulfillment (≈ 193 orders). Used as the zero-deviation reference in lag_efficiency_pull, ensuring shipping_lag is at true equilibrium (65d) when the pipeline is at steady state. Without this correction, lag_efficiency_pull produces a permanent spurious pull of ~7d/day at equilibrium due to the 14× gap between daily inflow (~14) and WIP equilibrium (~193).",
+      "operation": "baseline_order_rate / fulfillment_rate"
+    },
+    {
+      "name": "order_fulfillment",
+      "value": 0,
+      "description": "Orders fulfilled today. 7.3% of active pipeline clears daily. Drives revenue recognition downstream.",
+      "operation": "order_pipeline * fulfillment_rate"
+    },
+    {
+      "name": "revenue_flow",
+      "value": 0,
+      "description": "Daily revenue from fulfilled orders at net price (after discount). Output metric — not a stock.",
+      "operation": "order_fulfillment * avg_order_value * (1 - discount_rate)"
+    },
+    {
+      "name": "total_profit_flow",
+      "value": 0,
+      "description": "Daily profit. Revenue scaled by current profit ratio. Final output metric of the model.",
+      "operation": "revenue_flow * margin_health"
+    },
+    {
+      "name": "order_inflow",
+      "description": "New orders arriving per day. Baseline rate modulated by the live seasonal multiplier and penalized when shipping lag exceeds 65 days. Encodes Chain 1: shipping_lag(T) → orders(T+1), r=−0.67.",
+      "operation": "baseline_order_rate * seasonal_multiplier * (1 - efficiency_demand_sensitivity * (shipping_lag - 65))"
+    },
+    {
+      "name": "order_fulfillment_outflow",
+      "description": "Orders fulfilled and removed from the pipeline each day. 7.3% daily clearance rate — pipeline turns over in ~13.7 days.",
+      "operation": "0 - order_pipeline * fulfillment_rate"
+    },
+    {
+      "name": "lag_efficiency_pull",
+      "description": "Demand-driven efficiency adjustment per day. When WIP pipeline exceeds steady-state equilibrium (~193), lag decreases (capacity scales). References pipeline_equilibrium (not baseline_order_rate) so the flow is exactly zero at steady state, keeping shipping_lag at its structural 65d baseline. Critical fix: daily baseline_order_rate (~14) is 14× smaller than pipeline_equilibrium (~193), so using baseline_order_rate would create a permanent 7d/day downward pull on lag. Encodes Chain 2: orders(T) → shipping_lag(T+1), r=−0.56.",
+      "operation": "0 - demand_efficiency_sensitivity * (order_pipeline - pipeline_equilibrium)"
+    },
+    {
+      "name": "lag_mean_reversion",
+      "description": "Structural pull toward the 65-day operational baseline per day. Prevents unbounded divergence from the efficiency loop.",
+      "operation": "lag_mean_reversion_rate * (65 - shipping_lag)"
+    },
+    {
+      "name": "margin_erosion",
+      "description": "Continuous daily erosion of profit margin from discount pressure. Encodes Chain 4: discount_rate → profit_ratio, r=−0.353.",
+      "operation": "0 - discount_rate * discount_margin_sensitivity * margin_health"
+    },
+    {
+      "name": "margin_recovery",
+      "description": "Mean-reversion toward the effective recovery target (0.151). Scale-invariant: equilibrium = 0.151 × recovery_rate / (recovery_rate + discount_rate × discount_margin_sensitivity) = 0.122 regardless of time step.",
+      "operation": "margin_recovery_rate * (0.151 - margin_health)"
+    },
+    {
+      "name": "lag_margin_pull",
+      "description": "Chain 5: margin_health(T) → shipping_lag(T+1), r=+0.598. High-margin periods leave logistics capacity underutilized, increasing lag. Connects margin_health to the efficiency stock per day.",
+      "operation": "margin_lag_sensitivity * (margin_health - 0.122)"
+    },
+    {
+      "name": "sin_oscillator_update",
+      "description": "Harmonic oscillator flow for sin_component. Rotation term (ω×cos) plus Euler-stabilization term (−d×sin). With omega=2π/365 and osc_damping=0.0001482, traces the unit circle at a 365-day period with exactly stable amplitude.",
+      "operation": "omega * cos_component - osc_damping * sin_component"
+    },
+    {
+      "name": "cos_oscillator_update",
+      "description": "Harmonic oscillator flow for cos_component. Rotation term (−ω×sin) plus Euler-stabilization term (−d×cos). Paired with sin_oscillator_update for a stable 365-day annual cycle.",
+      "operation": "0 - omega * sin_component - osc_damping * cos_component"
+    },
+    {
+      "name": "discount_adjustment",
+      "description": "Daily discount rate adjustment. Target = discount_equilibrium × (1 + elasticity × (margin_health − 0.122)/0.122). Positive margin deviation → higher promotional discounts; negative → discount cuts.",
+      "operation": "discount_policy_speed * (discount_equilibrium * (1 + discount_elasticity * (margin_health - 0.122) / 0.122) - discount_stock)"
+    },
+    {
+      "name": "order_value_adjustment",
+      "description": "Daily mean reversion of average order value toward the $205 equilibrium. Captures slow drift in product mix and buyer composition.",
+      "operation": "order_value_reversion_rate * (order_value_equilibrium - order_value_stock)"
+    },
+    {
+      "name": "order_qty_adjustment",
+      "description": "Mean reversion of average items per order toward 2.143 equilibrium.",
+      "operation": "order_qty_reversion_rate * (order_qty_equilibrium - order_qty_stock)"
+    },
+    {
+      "name": "standard_class_adjustment",
+      "description": "Standard Class fraction adjusts toward a target reduced by high shipping lag. When lag > 65d, customers shift away from Standard Class.",
+      "operation": "std_class_speed * (std_class_equilibrium * (1 - std_class_lag_sensitivity * (shipping_lag - 65) / 65) - standard_class_stock)"
+    },
+    {
+      "name": "consumer_mix_adjustment",
+      "description": "Consumer segment fraction adjusts toward a target elevated by high discount rates (price-sensitive consumers respond to promotions).",
+      "operation": "consumer_speed * (consumer_equilibrium * (1 + consumer_discount_sensitivity * (discount_stock - discount_equilibrium) / discount_equilibrium) - consumer_mix_stock)"
+    },
+    {
+      "name": "completion_adjustment",
+      "description": "Order completion fraction decreases when shipping lag is high (operational congestion). Balancing loop with shipping_lag stock.",
+      "operation": "completion_speed * (completion_equilibrium * (1 - completion_lag_sensitivity * (shipping_lag - 65) / 65) - completion_stock)"
+    }
+  ]
+}

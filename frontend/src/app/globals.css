@@ -1,0 +1,638 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* ── surface layers (darkest → lightest) ── */
+  --bg-base: #080b16;
+  --bg-base-rgb: 8, 11, 22;
+  --bg-raised: #0d1121;
+  --bg-raised-rgb: 13, 17, 33;
+  --bg-surface: #121829;
+  --bg-surface-rgb: 18, 24, 41;
+  --bg-overlay: #181f35;
+  --bg-overlay-rgb: 24, 31, 53;
+  --bg-deep: #181f35;
+  --bg-hover: rgba(255, 255, 255, 0.025);
+
+  /* ── foreground ── */
+  --fg: #e4e5ea;
+  --fg-rgb: 228, 229, 234;
+  --fg-secondary: #8b8fa4;
+  --fg-tertiary: #545872;
+  --fg-ghost: #363b52;
+
+  /* ── borders ── */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* ── accent ── */
+  --accent: #d4a843;
+  --accent-rgb: 212, 168, 67;
+
+  /* Scaffolding — the wireframes and grids a 3D view is read against, rather than the data drawn
+     on them. It is the accent here because on the dark canvas that amber carries 8.9:1 and looks
+     right; the light theme overrides it, because the same amber on cream is 1.9:1 and effectively
+     disappears. An accent is chosen for identity, a scaffold for contrast, so they part company as
+     soon as the background changes. */
+  --scaffold-rgb: 212, 168, 67;
+  --accent-muted: rgba(212, 168, 67, 0.15);
+  --accent-subtle: rgba(212, 168, 67, 0.08);
+
+  /* ── functional ── */
+  --success: #34d399;
+  --error: #f87171;
+  --info: #818cf8;
+
+  /* ── semantic positive / negative / teal (theme-adaptive) ── */
+  --c-pos-rgb: 52, 211, 153;
+  --c-neg-rgb: 248, 113, 113;
+  --c-teal-rgb: 45, 212, 191;
+  --c-amber-rgb: 212, 168, 67;
+  --c-blue-rgb: 96, 165, 250;
+  --c-bulk-rgb: 139, 92, 246;
+
+  /* ── @assistant-ui CSS variables ── */
+  --aui-primary: 40 70% 55%;        /* amber accent */
+  --aui-muted: 220 20% 12%;         /* dark muted bg */
+  --aui-radius: 0.5rem;
+
+  /* ── compare toggle: cream text/pill — readable on dark card bg ── */
+  --compare-toggle-fg-rgb: 237, 231, 216;
+
+  /* ── chips / badges ── */
+  --chip-bg:                  rgba(255,255,255,0.07);
+  --chip-border:              rgba(255,255,255,0.11);
+  --chip-fg:                  rgba(228,229,234,0.50);
+  --chip-bg-hover:            rgba(255,255,255,0.11);
+
+  /* ── status colours (theme-adaptive) ── */
+  --status-running:           #22c55e;
+  --status-pending:           #f59e0b;
+  --status-completed:         #818cf8;
+  --status-failed:            #f87171;
+  --status-cancelled:         var(--fg-tertiary);
+  --status-notification:      #c084fc;
+
+  /* ── circuit canvas (operations page) ── */
+  --circuit-dot:              rgba(255,255,255,0.055);
+  --circuit-trace-idle:       rgba(255,255,255,0.07);
+  --circuit-trace-active:     rgba(34,197,94,0.22);
+  --circuit-card-bg:          rgba(255,255,255,0.04);
+  --circuit-card-bg-lit:      rgba(255,255,255,0.07);
+  --circuit-card-border:      rgba(255,255,255,0.10);
+  --circuit-card-border-lit:  rgba(255,255,255,0.20);
+  --circuit-text-primary:     rgba(228,229,234,0.90);
+  --circuit-text-secondary:   rgba(228,229,234,0.50);
+  --circuit-text-muted:       rgba(228,229,234,0.25);
+  --circuit-sidebar-bg:       rgba(255,255,255,0.015);
+  --circuit-sidebar-border:   rgba(255,255,255,0.08);
+  --circuit-row-border:       rgba(255,255,255,0.05);
+  --circuit-row-hover:        rgba(255,255,255,0.05);
+  --circuit-form-bg:          rgba(245,158,11,0.03);
+}
+
+/* ── Light theme ───────────────────────────────────── */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Same family as the accent, taken down until it actually holds against the cream: 5.0:1 rather
+     than 1.9:1. Deliberately not a neutral grey — the wireframe stays recognisably the same object
+     across both themes, it just stops being invisible in one of them. */
+  --scaffold-rgb: 132, 94, 16;
+
+  /* ── surfaces ── */
+  --bg-base: #f4ede0;
+  --bg-base-rgb: 244, 237, 224;
+  --bg-raised: #ebe2cf;
+  --bg-raised-rgb: 235, 226, 207;
+  --bg-surface: #dfd5be;
+  --bg-surface-rgb: 223, 213, 190;
+  --bg-overlay: #d3c8ae;
+  --bg-overlay-rgb: 211, 200, 174;
+  --bg-deep: #c6ba9e;
+  --bg-hover: rgba(0, 0, 0, 0.04);
+
+  /* ── foreground ── */
+  --fg: #161208;
+  --fg-rgb: 22, 18, 8;
+  --fg-secondary: #52432e;
+  --fg-tertiary: #7d6b50;
+  --fg-ghost: #b09e84;
+
+  /* ── borders ── */
+  --border-subtle: rgba(0, 0, 0, 0.10);
+  --border-default: rgba(0, 0, 0, 0.16);
+  --border-strong: rgba(0, 0, 0, 0.24);
+
+  /* ── assistant-ui ── */
+  --aui-muted: 35 30% 88%;
+
+  /* ── compare toggle: navy text/pill — readable on light card bg ── */
+  --compare-toggle-fg-rgb: 13, 17, 33;
+
+  /* ── Tailwind white text → dark text ── */
+  & .text-white          { color: var(--fg) !important; }
+  & .text-white\/90      { color: rgba(26,22,16,0.90) !important; }
+  & .text-white\/85      { color: rgba(26,22,16,0.85) !important; }
+  & .text-white\/80      { color: rgba(26,22,16,0.80) !important; }
+  & .text-white\/70      { color: rgba(26,22,16,0.72) !important; }
+  & .text-white\/65      { color: rgba(26,22,16,0.68) !important; }
+  & .text-white\/60      { color: rgba(26,22,16,0.65) !important; }
+  & .text-white\/55      { color: rgba(26,22,16,0.62) !important; }
+  & .text-white\/50      { color: rgba(26,22,16,0.68) !important; }
+  & .text-white\/45      { color: rgba(26,22,16,0.65) !important; }
+  & .text-white\/40      { color: rgba(26,22,16,0.62) !important; }
+  & .text-white\/35      { color: rgba(26,22,16,0.58) !important; }
+  & .text-white\/30      { color: rgba(26,22,16,0.54) !important; }
+  & .text-white\/25      { color: rgba(26,22,16,0.50) !important; }
+  & .text-white\/20      { color: rgba(26,22,16,0.46) !important; }
+
+  /* ── hover: white text variants ── */
+  & .hover\:text-white:hover        { color: var(--fg) !important; }
+  & .hover\:text-white\/80:hover    { color: rgba(26,22,16,0.80) !important; }
+  & .hover\:text-white\/70:hover    { color: rgba(26,22,16,0.72) !important; }
+  & .hover\:text-white\/60:hover    { color: rgba(26,22,16,0.65) !important; }
+  & .hover\:text-white\/55:hover    { color: rgba(26,22,16,0.62) !important; }
+  & .hover\:text-white\/50:hover    { color: rgba(26,22,16,0.60) !important; }
+  & .hover\:text-white\/45:hover    { color: rgba(26,22,16,0.58) !important; }
+  & .hover\:text-white\/30:hover    { color: rgba(26,22,16,0.50) !important; }
+  & .group:hover .group-hover\:text-white   { color: var(--fg) !important; }
+  & .group:hover .group-hover\:text-white\/70 { color: rgba(26,22,16,0.72) !important; }
+
+  /* ── white borders → dark borders ── */
+  & .border-white\/5        { border-color: rgba(0,0,0,0.06) !important; }
+  & .border-white\/8        { border-color: rgba(0,0,0,0.10) !important; }
+  & .border-white\/10       { border-color: rgba(0,0,0,0.16) !important; }
+  & .border-white\/20       { border-color: rgba(0,0,0,0.20) !important; }
+  & .border-white\/25       { border-color: rgba(0,0,0,0.26) !important; }
+  & .border-white\/30       { border-color: rgba(0,0,0,0.32) !important; }
+  & .border-white\/\[0\.08\] { border-color: rgba(0,0,0,0.12) !important; }
+  & .border-white\/\[0\.10\] { border-color: rgba(0,0,0,0.16) !important; }
+  & .focus\:border-white\/\[0\.08\]:focus { border-color: rgba(0,0,0,0.12) !important; }
+  & .group:hover .group-hover\:border-white\/10 { border-color: rgba(0,0,0,0.16) !important; }
+  & .hover\:border-white\/25:hover    { border-color: rgba(0,0,0,0.26) !important; }
+  & .hover\:border-white\/10:hover    { border-color: rgba(0,0,0,0.16) !important; }
+
+  /* ── placeholder white → dark ── */
+  & .placeholder-white\/20::placeholder { color: rgba(26,22,16,0.30) !important; }
+
+  /* ── white backgrounds → dark tint backgrounds ── */
+  & .bg-white\/5           { background-color: rgba(0,0,0,0.04) !important; }
+  & .bg-white\/8           { background-color: rgba(0,0,0,0.06) !important; }
+  & .bg-white\/10          { background-color: rgba(0,0,0,0.07) !important; }
+  & .bg-white\/14          { background-color: rgba(0,0,0,0.09) !important; }
+  & .bg-white\/\[0\.04\]   { background-color: rgba(0,0,0,0.04) !important; }
+  & .bg-white\/\[0\.05\]   { background-color: rgba(0,0,0,0.04) !important; }
+  & .bg-white\/\[0\.06\]   { background-color: rgba(0,0,0,0.05) !important; }
+  & .bg-white\/\[0\.07\]   { background-color: rgba(0,0,0,0.06) !important; }
+  & .bg-white\/\[0\.08\]   { background-color: rgba(0,0,0,0.06) !important; }
+  & .hover\:bg-white\/5:hover        { background-color: rgba(0,0,0,0.04) !important; }
+  & .hover\:bg-white\/10:hover       { background-color: rgba(0,0,0,0.07) !important; }
+  & .hover\:bg-white\/\[0\.05\]:hover { background-color: rgba(0,0,0,0.04) !important; }
+  & .hover\:border-white\/10:hover   { border-color: rgba(0,0,0,0.10) !important; }
+  & .focus\:bg-white\/\[0\.07\]:focus { background-color: rgba(0,0,0,0.06) !important; }
+  & .group:hover .group-hover\:bg-white\/10 { background-color: rgba(0,0,0,0.07) !important; }
+
+  /* ── text-white/60 on icon buttons ── */
+  & .text-white\/60       { color: rgba(26,22,16,0.65) !important; }
+  & .text-white\/70       { color: rgba(26,22,16,0.72) !important; }
+
+  /* ── semantic theme-adaptive positive/negative/teal ── */
+  --c-pos-rgb: 4, 120, 87;
+  --c-neg-rgb: 185, 28, 28;
+  --c-teal-rgb: 13, 148, 136;
+  --c-amber-rgb: 146, 64, 14;
+  --c-blue-rgb: 30, 64, 175;
+  --c-bulk-rgb: 91, 33, 182;
+  --success: #047857;
+
+  /* ── Tailwind emerald / teal / green → dark readable values ── */
+  & .text-emerald-200\/90  { color: rgba(4,120,87,0.90)  !important; }
+  & .text-emerald-300\/65  { color: rgba(4,120,87,0.80)  !important; }
+  & .text-emerald-400      { color: rgba(4,120,87,1)     !important; }
+  & .text-emerald-400\/40  { color: rgba(4,120,87,0.65)  !important; }
+  & .text-emerald-400\/70  { color: rgba(4,120,87,0.85)  !important; }
+  & .text-emerald-400\/80  { color: rgba(4,120,87,0.90)  !important; }
+  & .text-emerald-500      { color: rgba(4,120,87,1)     !important; }
+  & .text-emerald-500\/40  { color: rgba(4,120,87,0.65)  !important; }
+  & .text-emerald-500\/70  { color: rgba(4,120,87,0.85)  !important; }
+  & .text-emerald-500\/80  { color: rgba(4,120,87,0.90)  !important; }
+  & .text-teal-400\/70     { color: rgba(15,118,110,0.85) !important; }
+  & .text-green-400        { color: rgba(22,101,52,1)    !important; }
+  & .text-red-300\/65      { color: rgba(185,28,28,0.80) !important; }
+  & .text-red-400\/80      { color: rgba(185,28,28,0.90) !important; }
+  & .text-blue-400\/70     { color: rgba(37,99,235,0.90) !important; }
+
+  /* ── raise floor on dashed add-buttons ── */
+  & .border-white\/10 { border-color: rgba(0,0,0,0.15) !important; }
+
+  /* ── table & row borders (bracket-notation classes) ── */
+  & .border-white\/\[0\.02\] { border-color: rgba(0,0,0,0.03) !important; }
+  & .border-white\/\[0\.03\] { border-color: rgba(0,0,0,0.04) !important; }
+  & .border-white\/\[0\.04\] { border-color: rgba(0,0,0,0.06) !important; }
+  & .border-white\/\[0\.06\] { border-color: rgba(0,0,0,0.08) !important; }
+
+  /* ── row hover backgrounds (bracket-notation classes) ── */
+  & .hover\:bg-white\/\[0\.02\]:hover          { background-color: rgba(0,0,0,0.02) !important; }
+  & .hover\:border-white\/20:hover             { border-color: rgba(0,0,0,0.14) !important; }
+  & .focus\:border-white\/20:focus             { border-color: rgba(0,0,0,0.14) !important; }
+  & .hover\:bg-amber-500\/\[0\.04\]:hover    { background-color: rgba(0,0,0,0.04) !important; }
+  & .hover\:bg-amber-500\/\[0\.02\]:hover    { background-color: rgba(0,0,0,0.02) !important; }
+  & .hover\:bg-emerald-500\/\[0\.04\]:hover  { background-color: rgba(0,0,0,0.04) !important; }
+  & .hover\:bg-emerald-500\/\[0\.03\]:hover  { background-color: rgba(0,0,0,0.03) !important; }
+  & .hover\:bg-emerald-500\/\[0\.02\]:hover  { background-color: rgba(0,0,0,0.02) !important; }
+  & .hover\:bg-red-500\/\[0\.04\]:hover      { background-color: rgba(0,0,0,0.04) !important; }
+  & .hover\:bg-red-500\/\[0\.03\]:hover      { background-color: rgba(0,0,0,0.03) !important; }
+  & .hover\:bg-blue-500\/\[0\.04\]:hover     { background-color: rgba(0,0,0,0.04) !important; }
+  & .hover\:bg-blue-500\/\[0\.02\]:hover     { background-color: rgba(0,0,0,0.02) !important; }
+  & .bg-white\/\[0\.03\]                     { background-color: rgba(0,0,0,0.03) !important; }
+  & .bg-white\/\[0\.02\]                     { background-color: rgba(0,0,0,0.02) !important; }
+
+  /* ── hover text colors (too-light in light mode) ── */
+  & .hover\:text-amber-300:hover             { color: rgba(161,86,0,0.90) !important; }
+  & .hover\:text-amber-400\/60:hover         { color: rgba(161,86,0,0.70) !important; }
+  & .hover\:text-blue-300:hover              { color: rgba(29,78,216,0.90) !important; }
+  & .hover\:text-blue-400\/60:hover          { color: rgba(29,78,216,0.70) !important; }
+  & .text-blue-400                           { color: rgba(29,78,216,0.85) !important; }
+  & .text-amber-500\/90                      { color: rgba(180,100,0,0.90) !important; }
+
+  /* ── hover border colors ── */
+  & .hover\:border-amber-500\/25:hover       { border-color: rgba(161,86,0,0.25) !important; }
+  & .hover\:border-blue-500\/25:hover        { border-color: rgba(29,78,216,0.25) !important; }
+  & .hover\:border-emerald-500\/25:hover     { border-color: rgba(16,150,100,0.30) !important; }
+
+  /* ── selection + scrollbar ── */
+  & ::selection { background: rgba(var(--accent-rgb), 0.25); color: #1a1610; }
+  & ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); }
+  & ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.25); }
+
+  /* ── chips / badges ── */
+  --chip-bg:                  rgba(0,0,0,0.10);
+  --chip-border:              rgba(0,0,0,0.20);
+  --chip-fg:                  rgba(22,18,8,0.65);
+  --chip-bg-hover:            rgba(0,0,0,0.16);
+
+  /* ── status colours (darker for light bg) ── */
+  --status-running:           #15803d;
+  --status-pending:           #b45309;
+  --status-completed:         #4338ca;
+  --status-failed:            #b91c1c;
+  --c-pos-rgb:                21, 128, 61;
+  --c-neg-rgb:                185, 28, 28;
+  --status-cancelled:         var(--fg-tertiary);
+  --status-notification:      #7c3aed;
+
+  /* ── circuit canvas ── */
+  --circuit-dot:              rgba(0,0,0,0.10);
+  --circuit-trace-idle:       rgba(0,0,0,0.12);
+  --circuit-trace-active:     rgba(16,130,60,0.30);
+  --circuit-card-bg:          rgba(0,0,0,0.04);
+  --circuit-card-bg-lit:      rgba(0,0,0,0.08);
+  --circuit-card-border:      rgba(0,0,0,0.22);
+  --circuit-card-border-lit:  rgba(0,0,0,0.38);
+  --circuit-text-primary:     rgba(26,22,16,0.92);
+  --circuit-text-secondary:   rgba(26,22,16,0.60);
+  --circuit-text-muted:       rgba(26,22,16,0.42);
+  --circuit-sidebar-bg:       rgba(0,0,0,0.025);
+  --circuit-sidebar-border:   rgba(0,0,0,0.18);
+  --circuit-row-border:       rgba(0,0,0,0.10);
+  --circuit-row-hover:        rgba(0,0,0,0.06);
+  --circuit-form-bg:          rgba(180,100,10,0.05);
+}
+
+@theme inline {
+  --color-background: var(--bg-base);
+  --color-foreground: var(--fg);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 100% 55% at 20% 0%,   rgba(30, 42, 110, 0.38) 0%, transparent 60%),
+    radial-gradient(ellipse 70%  45% at 85% 95%,  rgba(14, 20,  72, 0.28) 0%, transparent 55%),
+    var(--bg-base);
+  color: var(--fg);
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+}
+
+[data-theme="light"] body {
+  background:
+    radial-gradient(ellipse 110% 50% at 15% 0%,   rgba(210, 160, 60, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 80%  45% at 90% 100%,  rgba(180, 130, 40, 0.10) 0%, transparent 55%),
+    linear-gradient(165deg, #f6f2ea 0%, #ede3cb 100%);
+}
+
+::selection {
+  background: rgba(212, 168, 67, 0.2);
+  color: #fff;
+}
+ 
+/* ── accent text — readable on both themes ── */
+.accent-text { color: var(--accent); }
+[data-theme="light"] .accent-text { color: #7a4f08; }
+
+/* ── scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-subtle); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-default); }
+
+/* ── mobile scroll: momentum + no scroll-chaining to the page behind ── */
+.overflow-y-auto, .overflow-auto, .overflow-y-scroll, .custom-scrollbar,
+[style*="overflow-y: auto"], [style*="overflow: auto"], [style*="overflow-y: scroll"] {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── focus ring ── */
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+}
+
+/* ── animations ── */
+@keyframes dv-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes dv-slide-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dv-slide-right {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes dv-scale-in {
+  from { opacity: 0; transform: scale(0.97) translateY(4px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes dv-overlay-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes dv-bar-grow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.dv-fade-in     { animation: dv-fade-in     0.22s ease-out both; }
+.dv-slide-up    { animation: dv-slide-up    0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.dv-slide-right { animation: dv-slide-right 0.30s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.dv-scale-in    { animation: dv-scale-in    0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.dv-overlay-in  { animation: dv-overlay-in  0.18s ease-out both; }
+.dv-bar-grow    { animation: dv-bar-grow    0.5s cubic-bezier(0.16, 1, 0.3, 1) both; transform-origin: left center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dv-fade-in, .dv-slide-up, .dv-slide-right, .dv-scale-in, .dv-overlay-in, .dv-bar-grow {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ── circuit card animations ── */
+@keyframes circuit-scan {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(800%); opacity: 0; }
+}
+@keyframes circuit-shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes circuit-ping {
+  0%   { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+@keyframes circuit-float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-3px); }
+}
+@keyframes circuit-glow-pulse {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+.circuit-card-active { animation: circuit-float 4s ease-in-out infinite; }
+.circuit-ping        { animation: circuit-ping  1.8s ease-out infinite; }
+.circuit-shimmer-bar {
+  background: linear-gradient(90deg, currentColor 0%, rgba(255,255,255,0.55) 40%, currentColor 60%, currentColor 100%);
+  background-size: 200% 100%;
+  animation: circuit-shimmer 2.2s linear infinite;
+}
+
+/* ── formula code blocks ── always dark so coloured operands are readable ── */
+.formula-code {
+  background: #0d1121;
+  border: 1px solid rgba(255,255,255,0.08);
+  color: rgba(228,229,234,0.75);
+}
+html[data-theme="light"] .formula-code {
+  background: transparent !important;
+  border: 1px solid rgba(0,0,0,0.10) !important;
+  color: rgba(26,22,16,0.80) !important;
+}
+
+/* ── interactive rows ── */
+.row-interactive {
+  transition: background 120ms ease;
+  border-radius: 6px;
+}
+.row-interactive:hover {
+  background: rgba(255, 255, 255, 0.028);
+}
+
+/* ── button base ── */
+button { cursor: pointer; }
+
+/* ── date / time picker indicator — gold tint ── */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(71%) sepia(79%) saturate(460%) hue-rotate(349deg) brightness(103%);
+  opacity: 0.8;
+  cursor: pointer;
+}
+
+/* ── landing — ambient motion ──────────────────────────────────────────── */
+
+/* gradient orbs that slowly breathe + drift, giving the hero living depth */
+@keyframes lp-orb-drift {
+  0%   { transform: translate3d(-50%, 0, 0) scale(1);      opacity: 0.55; }
+  50%  { transform: translate3d(-46%, -18px, 0) scale(1.08); opacity: 0.8; }
+  100% { transform: translate3d(-50%, 0, 0) scale(1);      opacity: 0.55; }
+}
+@keyframes lp-orb-drift-alt {
+  0%   { transform: translate3d(0, 0, 0) scale(1.05);  opacity: 0.4; }
+  50%  { transform: translate3d(22px, 14px, 0) scale(1); opacity: 0.65; }
+  100% { transform: translate3d(0, 0, 0) scale(1.05);  opacity: 0.4; }
+}
+
+/* slow aurora hue sweep behind the hero headline */
+@keyframes lp-aurora {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* gentle vertical float for accent marks / pills */
+@keyframes lp-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -6px, 0); }
+}
+
+/* shimmer that travels across the headline text once on load, then idles */
+@keyframes lp-text-sheen {
+  0%   { background-position: -120% center; }
+  60%, 100% { background-position: 220% center; }
+}
+
+/* hairline divider that draws itself in */
+@keyframes lp-draw-line {
+  from { transform: scaleX(0); opacity: 0; }
+  to   { transform: scaleX(1); opacity: 1; }
+}
+
+/* soft pulsing glow for the closing CTA */
+@keyframes lp-glow-pulse {
+  0%, 100% { opacity: 0.04; transform: scale(1); }
+  50%      { opacity: 0.09; transform: scale(1.04); }
+}
+
+.lp-orb            { animation: lp-orb-drift 16s ease-in-out infinite; }
+.lp-orb-alt        { animation: lp-orb-drift-alt 20s ease-in-out infinite; }
+.lp-float          { animation: lp-float 6s ease-in-out infinite; }
+.lp-glow-pulse     { animation: lp-glow-pulse 7s ease-in-out infinite; }
+.lp-draw-line      { animation: lp-draw-line 1.1s cubic-bezier(0.16,1,0.3,1) both; transform-origin: center; }
+
+.lp-aurora-text {
+  background: linear-gradient(
+    100deg,
+    var(--fg) 0%,
+    var(--fg) 35%,
+    var(--accent) 50%,
+    var(--fg) 65%,
+    var(--fg) 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: lp-text-sheen 2.6s cubic-bezier(0.16,1,0.3,1) 0.2s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-orb, .lp-orb-alt, .lp-float, .lp-glow-pulse, .lp-draw-line {
+    animation: none !important;
+  }
+  .lp-aurora-text {
+    animation: none !important;
+    background: none;
+    -webkit-text-fill-color: var(--fg);
+    color: var(--fg);
+  }
+}
+
+/* ── Cinematic maximal landing — extra layers ──────────────────────────── */
+
+/* slow-drifting aurora mesh: two conic-ish colour fields behind the hero */
+@keyframes lp-mesh-drift {
+  0%   { transform: translate3d(0,0,0) rotate(0deg) scale(1.1); }
+  50%  { transform: translate3d(3%, -2%, 0) rotate(8deg) scale(1.25); }
+  100% { transform: translate3d(0,0,0) rotate(0deg) scale(1.1); }
+}
+.lp-mesh {
+  background:
+    radial-gradient(40% 55% at 22% 30%, rgba(var(--accent-rgb),0.5), transparent 60%),
+    radial-gradient(35% 45% at 78% 25%, rgba(129,140,248,0.45), transparent 62%),
+    radial-gradient(45% 50% at 60% 80%, rgba(var(--accent-rgb),0.28), transparent 65%);
+  filter: blur(60px);
+  animation: lp-mesh-drift 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* faint technical grid, fades toward edges via mask */
+.lp-grid {
+  background-image:
+    linear-gradient(rgba(var(--fg-rgb),0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--fg-rgb),0.05) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 0%, transparent 78%);
+}
+
+/* sweeping shine across a primary button on hover */
+@keyframes lp-shine-sweep {
+  0%   { transform: translateX(-140%) skewX(-18deg); }
+  100% { transform: translateX(240%) skewX(-18deg); }
+}
+.lp-shine { position: relative; overflow: hidden; }
+.lp-shine::after {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: 0; width: 55%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+.lp-shine:hover::after { animation: lp-shine-sweep 0.9s cubic-bezier(0.16,1,0.3,1); }
+
+/* product-window ambient glow + entrance */
+@keyframes lp-window-rise {
+  from { opacity: 0; transform: translate3d(0, 40px, 0) scale(0.97); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.lp-window { animation: lp-window-rise 1.1s cubic-bezier(0.16,1,0.3,1) 0.15s both; }
+
+/* travelling dash on the product-frame mini-graph edges */
+@keyframes lp-dash { to { stroke-dashoffset: -32; } }
+.lp-dash { stroke-dasharray: 3 5; animation: lp-dash 1.6s linear infinite; }
+
+/* live pulse dot */
+@keyframes lp-live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.35; transform: scale(0.7); }
+}
+.lp-live { animation: lp-live-pulse 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-mesh, .lp-window, .lp-dash, .lp-live { animation: none !important; }
+  .lp-shine:hover::after { animation: none !important; }
+}
+
+/* editorial display face — landing headlines only */
+.lp-display {
+  font-family: var(--font-display), "Iowan Old Style", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+/* film grain — a fine matte texture over the whole backdrop */
+.lp-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+}
+
+/* cinematic vignette — darkens the edges to pull focus to centre */
+.lp-vignette {
+  background: radial-gradient(ellipse 100% 85% at 50% 40%, transparent 42%, rgba(0,0,0,0.55) 100%);
+}
+[data-theme="light"] .lp-vignette {
+  background: radial-gradient(ellipse 100% 85% at 50% 40%, transparent 45%, rgba(60,45,15,0.14) 100%);
+}
